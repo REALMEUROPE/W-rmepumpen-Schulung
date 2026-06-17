@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realm Germany – Technische Tiefenschulung R290</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-deep:#0B3D6B;
+  --green-dark:#1A6B4A;
+  --green-mid:#059669;
+  --green-light:#ECFDF5;
+  --amber:#F59E0B;
+  --red:#DC2626;
+  --bg:#F0F2F5;
+  --card:#FFFFFF;
+  --border:#E5E7EB;
+  --text:#1A1A1A;
+  --muted:#6B7280;
+  --subtle:#F9FAFB;
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#071f38 0%,var(--blue-deep) 45%,var(--green-dark) 100%);color:#fff;padding:4rem 1.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.25rem;backdrop-filter:blur(4px)}
+.hero h1{font-size:clamp(24px,5vw,42px);font-weight:800;margin-bottom:.75rem;line-height:1.15}
+.hero h1 span{color:#6EE7B7}
+.hero p{font-size:15px;opacity:.8;max-width:580px;margin:0 auto 2rem}
+.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.hstat{text-align:center}
+.hstat .val{font-size:28px;font-weight:800;color:#6EE7B7}
+.hstat .lbl{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* ── NAV ── */
+.nav-wrap{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 1rem;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-item{flex-shrink:0;padding:.875rem 1.1rem;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap}
+.nav-item:hover{color:var(--text);background:var(--subtle)}
+.nav-item.active{color:var(--green-dark);border-bottom-color:var(--green-dark)}
+
+/* ── LAYOUT ── */
+.page{max-width:1100px;margin:0 auto;padding:2rem 1rem}
+.section{display:none;animation:fadeIn .3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;margin-bottom:1.25rem}
+.card-title{font-size:20px;font-weight:800;margin-bottom:1rem;color:var(--blue-deep);display:flex;align-items:center;gap:10px}
+.card-title .ico{font-size:24px}
+h3{font-size:16px;font-weight:700;margin:1.5rem 0 .6rem;color:var(--text)}
+h4{font-size:14px;font-weight:700;margin:.875rem 0 .4rem;color:var(--blue-deep)}
+p{font-size:14px;line-height:1.75;color:#374151;margin-bottom:.75rem}
+ul,ol{padding-left:1.4rem;margin-bottom:.875rem}
+li{font-size:14px;line-height:1.7;color:#374151;margin-bottom:.2rem}
+strong{color:var(--text)}
+
+/* ── HIGHLIGHT BOX ── */
+.hl{background:var(--green-light);border-left:4px solid var(--green-mid);border-radius:0 10px 10px 0;padding:.875rem 1.1rem;margin:.875rem 0;font-size:13.5px;line-height:1.7}
+.hl-amber{background:#FFFBEB;border-left-color:var(--amber)}
+.hl-red{background:#FEF2F2;border-left-color:var(--red)}
+.hl-blue{background:#EFF6FF;border-left-color:#3B82F6}
+.hl strong{display:block;margin-bottom:3px}
+
+/* ── STAT GRID ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:1rem 0}
+.stat{background:var(--subtle);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center}
+.stat .val{font-size:22px;font-weight:800;color:var(--green-dark)}
+.stat .lbl{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;margin:.875rem 0;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--subtle)}
+th{padding:9px 14px;text-align:left;font-weight:700;color:#374151;border-bottom:1px solid var(--border)}
+td{padding:9px 14px;border-bottom:1px solid #F3F4F6;color:#4B5563;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAFA}
+
+/* ── BADGES ── */
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700}
+.bg{background:#D1FAE5;color:#065F46}
+.bb{background:#DBEAFE;color:#1E40AF}
+.ba{background:#FEF3C7;color:#92400E}
+.br{background:#FEE2E2;color:#991B1B}
+.bp{background:#F3E8FF;color:#6B21A8}
+
+/* ── DIAGRAM / FLOW ── */
+.diagram{background:var(--subtle);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin:1rem 0;overflow-x:auto}
+.cycle{display:flex;align-items:center;flex-wrap:wrap;gap:0;justify-content:center}
+.cycle-step{background:#fff;border:2px solid var(--border);border-radius:12px;padding:.875rem 1rem;text-align:center;min-width:130px;position:relative;flex:1;max-width:180px}
+.cycle-step .cs-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--blue-deep),var(--green-dark));color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto .5rem}
+.cycle-step .cs-icon{font-size:24px;margin-bottom:.25rem}
+.cycle-step .cs-title{font-size:13px;font-weight:700;margin-bottom:2px}
+.cycle-step .cs-temp{font-size:11px;color:var(--green-dark);font-weight:700}
+.cycle-step .cs-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.cycle-arrow{font-size:22px;color:var(--green-dark);padding:0 6px;flex-shrink:0;font-weight:700}
+
+/* ── COMPONENT CARD ── */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:1rem 0}
+.comp-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.1rem;transition:box-shadow .2s;cursor:default}
+.comp-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.comp-card .cc-icon{font-size:28px;margin-bottom:.5rem}
+.comp-card .cc-title{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--blue-deep)}
+.comp-card .cc-brand{font-size:11px;font-weight:700;color:var(--green-dark);margin-bottom:4px}
+.comp-card .cc-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.comp-card .cc-badge{margin-top:.5rem}
+
+/* ── STEPS ── */
+.steps{margin:.875rem 0}
+.step{display:flex;gap:14px;margin-bottom:1rem;align-items:flex-start}
+.step-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue-deep),var(--green-dark));color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-body h4{font-size:14px;font-weight:700;margin-bottom:3px;color:var(--text)}
+.step-body p{font-size:13px;color:var(--muted);margin:0}
+
+/* ── COMPARE TABLE ── */
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0}
+.vs-card{border-radius:12px;padding:1.1rem;border:2px solid transparent}
+.vs-realm{background:var(--green-light);border-color:var(--green-mid)}
+.vs-comp{background:#F9FAFB;border-color:var(--border)}
+.vs-card h4{font-size:14px;font-weight:800;margin-bottom:.75rem}
+.vs-card ul{padding-left:1.2rem;margin:0}
+.vs-card li{font-size:13px;margin-bottom:3px}
+
+/* ── QUIZ ── */
+.quiz-box{background:var(--subtle);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-top:1.5rem}
+.quiz-box h3{font-size:16px;font-weight:800;margin-bottom:.25rem;color:var(--blue-deep)}
+.quiz-box .qsub{font-size:13px;color:var(--muted);margin-bottom:1.25rem}
+.qitem{margin-bottom:1.5rem}
+.qitem .qt{font-size:14px;font-weight:600;margin-bottom:.6rem;line-height:1.5}
+.qopt{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:.6rem .875rem;cursor:pointer;margin-bottom:6px;font-size:13px;color:#374151;width:100%;text-align:left;line-height:1.5;transition:all .15s}
+.qopt:hover{border-color:#9CA3AF;background:var(--subtle)}
+.qopt .qdot{width:15px;height:15px;border:2px solid #D1D5DB;border-radius:50%;flex-shrink:0;margin-top:2px;transition:all .15s}
+.qopt.correct{background:var(--green-light);border-color:var(--green-mid);color:#065F46}
+.qopt.correct .qdot{background:var(--green-mid);border-color:var(--green-mid)}
+.qopt.wrong{background:#FEF2F2;border-color:var(--red);color:#7F1D1D}
+.qopt.wrong .qdot{background:var(--red);border-color:var(--red)}
+.qopt.locked{pointer-events:none}
+.qfb{display:none;font-size:12px;line-height:1.6;padding:.55rem .875rem;border-radius:8px;margin-top:.4rem}
+.qfb.show{display:block}
+.qfb.ok{background:var(--green-light);color:#065F46;border:1px solid #A7F3D0}
+.qfb.err{background:#FEF2F2;color:#7F1D1D;border:1px solid #FECACA}
+.quiz-score{display:none;background:#fff;border-radius:10px;padding:1.5rem;text-align:center;margin-top:1rem;border:1px solid var(--border)}
+.quiz-score.show{display:block}
+.quiz-score .qs-val{font-size:40px;font-weight:800;color:var(--green-dark)}
+.quiz-score .qs-lbl{font-size:13px;color:var(--muted)}
+.name-row{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:.75rem 1rem;margin-bottom:1.5rem}
+.name-row label{font-size:14px;font-weight:700;white-space:nowrap;color:var(--green-dark)}
+.name-row input{flex:1;border:none;background:transparent;font-size:14px;color:var(--text);outline:none}
+.name-row input::placeholder{color:var(--muted)}
+.mail-note{font-size:12px;color:var(--red);margin-top:.5rem;min-height:16px;text-align:center}
+.mail-ok{color:var(--green-mid) !important}
+.missed-wrap{text-align:left;margin:.875rem 0 1.25rem;background:var(--subtle);border-radius:8px;padding:.875rem}
+.missed-title{font-size:13px;font-weight:700;margin-bottom:.5rem;color:var(--text)}
+.missed-item{font-size:12px;color:var(--muted);padding:3px 0 3px 18px;position:relative}
+.missed-item::before{content:"✗";color:var(--red);position:absolute;left:0}
+
+/* ── PROGRESS NAV BTN ── */
+.nav-btns{display:flex;justify-content:space-between;margin-top:2rem;gap:10px}
+.btn{padding:.65rem 1.4rem;border-radius:10px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:14px;font-weight:700;color:var(--text);transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--subtle);border-color:#9CA3AF}
+.btn-primary{background:linear-gradient(135deg,var(--blue-deep),var(--green-dark));color:#fff;border-color:transparent}
+.btn-primary:hover{opacity:.9;background:linear-gradient(135deg,var(--blue-deep),var(--green-dark))}
+
+/* ── PROGRESS BAR ── */
+.sect-progress{background:var(--border);border-radius:8px;height:5px;margin-bottom:2rem}
+.sect-progress-fill{background:linear-gradient(90deg,var(--blue-deep),var(--green-dark));border-radius:8px;height:5px;transition:width .5s}
+
+/* ── SCOP BAR ── */
+.scoprow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.scoprow .slabel{min-width:130px;color:var(--muted);font-size:12px}
+.scoprow .sbar{height:20px;border-radius:5px;display:flex;align-items:center;padding:0 9px;color:#fff;font-size:11px;font-weight:700;transition:width 1s}
+.scop-realm{background:linear-gradient(90deg,var(--blue-deep),var(--green-dark))}
+.scop-comp{background:#9CA3AF}
+.scop-comp2{background:#B0B8C4}
+
+/* ── TOOLTIP ── */
+.tip{display:inline-block;border-bottom:1px dashed var(--muted);cursor:help;position:relative}
+.tip:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;font-size:11px;padding:5px 10px;border-radius:6px;white-space:nowrap;z-index:200;max-width:250px;white-space:normal;text-align:center;line-height:1.4}
+
+/* ── ACCORDION ── */
+.acc-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.acc-hd{display:flex;align-items:center;justify-content:space-between;padding:.875rem 1rem;cursor:pointer;font-size:14px;font-weight:700;background:#fff;transition:background .15s}
+.acc-hd:hover{background:var(--subtle)}
+.acc-hd .acc-ico{font-size:18px;transition:transform .3s}
+.acc-hd.open .acc-ico{transform:rotate(180deg)}
+.acc-body{display:none;padding:1rem;border-top:1px solid var(--border);background:var(--subtle);font-size:13.5px;line-height:1.7}
+.acc-body.open{display:block}
+.acc-body p{font-size:13.5px;margin-bottom:.5rem}
+.acc-body ul{padding-left:1.2rem}
+.acc-body li{font-size:13.5px;margin-bottom:3px}
+
+/* ── FORMULA BOX ── */
+.formula{background:#1E293B;color:#E2E8F0;border-radius:10px;padding:1rem 1.25rem;font-family:'SF Mono',Consolas,monospace;font-size:13px;margin:.875rem 0;line-height:1.8}
+.formula .fvar{color:#6EE7B7}
+.formula .fval{color:#FCD34D}
+.formula .fop{color:#F472B6}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .vs-grid{grid-template-columns:1fr}
+  .cycle{flex-direction:column;align-items:center}
+  .cycle-arrow{transform:rotate(90deg)}
+  .hero-stats{gap:1.25rem}
+  .comp-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Realm Germany · Technische Tiefenschulung 2025</div>
+  <h1>Der vollständige Aufbau<br>einer <span>R290 Wärmepumpe</span></h1>
+  <p>Alles was du als Vertriebler wissen musst – von der Physik bis zum Kälteschein. So ausführlich, dass du mit jedem Installateur mithalten kannst.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="val">9</div><div class="lbl">Module</div></div>
+    <div class="hstat"><div class="val">R290</div><div class="lbl">Kältemittel</div></div>
+    <div class="hstat"><div class="val">75°C</div><div class="lbl">Max. Vorlauf</div></div>
+    <div class="hstat"><div class="val">–30°C</div><div class="lbl">Min. Außentemp.</div></div>
+    <div class="hstat"><div class="val">SCOP 7</div><div class="lbl">Jan-Launch</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <div class="nav-item active" onclick="goSec(0)">1 · Physik &amp; Prinzip</div>
+    <div class="nav-item" onclick="goSec(1)">2 · Kältekreislauf</div>
+    <div class="nav-item" onclick="goSec(2)">3 · Komponenten</div>
+    <div class="nav-item" onclick="goSec(3)">4 · R290 Kältemittel</div>
+    <div class="nav-item" onclick="goSec(4)">5 · Leistung &amp; SCOP</div>
+    <div class="nav-item" onclick="goSec(5)">6 · Hydraulik &amp; Einbau</div>
+    <div class="nav-item" onclick="goSec(6)">7 · Regelung &amp; Steuerung</div>
+    <div class="nav-item" onclick="goSec(7)">8 · Wettbewerb</div>
+    <div class="nav-item" onclick="goSec(8)">9 · Profi-Quiz</div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ══════════════════════════════ SECTION 0 ══ -->
+<div class="section active" id="sec0">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:11%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">⚡</span>Die Physik dahinter – warum funktioniert das überhaupt?</div>
+    <p>Eine Wärmepumpe ist kein Heizgerät im klassischen Sinn. Sie <strong>transportiert Wärme</strong> – von einem Ort mit niedriger Temperatur (Außenluft, –20 °C) an einen Ort mit höherer Temperatur (Heizsystem, 35–75 °C). Das klingt wie ein Widerspruch, ist aber reine Physik.</p>
+
+    <div class="hl"><strong>Das Grundprinzip: Aggregatzustandsänderung</strong>
+    Wenn eine Flüssigkeit verdampft, nimmt sie Wärme aus der Umgebung auf. Wenn ein Gas kondensiert, gibt es Wärme ab. Eine Wärmepumpe nutzt genau diesen Effekt mit einem Kältemittel (R290 = Propan) als Trägermedium.</div>
+
+    <h3>Die 2. Hauptsatz der Thermodynamik – und wie wir ihn umgehen</h3>
+    <p>Wärme fließt normalerweise immer von warm nach kalt. Um Wärme von kalt nach warm zu pumpen, braucht man Energie – und das ist der Strom, den die Wärmepumpe verbraucht. Der Trick: Man investiert 1 kW Strom und bekommt 4–7 kW Wärme heraus. Möglich, weil die restliche Energie aus der Außenluft kommt – sie ist kostenlos.</p>
+
+    <div class="formula">
+      <span class="fvar">Q_Wärme</span> <span class="fop">=</span> <span class="fvar">Q_Luft</span> <span class="fop">+</span> <span class="fvar">W_Strom</span><br>
+      <span class="fval">7 kW</span> <span class="fop">=</span> <span class="fval">6 kW</span> <span class="fop">+</span> <span class="fval">1 kW</span><br>
+      <span style="color:#94A3B8;font-size:11px">→ SCOP 7,0: Für 1 kW Strom erhältst du 7 kW nutzbare Wärme</span>
+    </div>
+
+    <h3>Das Carnot-Limit – die physikalische Grenze</h3>
+    <p>Kein technisches Gerät kann effizienter sein als der ideale Carnot-Prozess. Die theoretische maximale Leistungszahl (COP) berechnet sich aus den absoluten Temperaturen:</p>
+    <div class="formula">
+      <span class="fvar">COP_Carnot</span> <span class="fop">=</span> <span class="fvar">T_Kondensation</span> <span class="fop">/</span> <span class="fop">(</span><span class="fvar">T_Kondensation</span> <span class="fop">–</span> <span class="fvar">T_Verdampfung</span><span class="fop">)</span><br>
+      <span style="color:#94A3B8;font-size:11px">T in Kelvin: 0°C = 273K · Beispiel: 35°C Vorlauf / –7°C Außen:</span><br>
+      <span class="fvar">COP_max</span> <span class="fop">=</span> <span class="fval">308K</span> <span class="fop">/</span> <span class="fop">(</span><span class="fval">308K</span> <span class="fop">–</span> <span class="fval">266K</span><span class="fop">)</span> <span class="fop">=</span> <span class="fval">7,33</span><br>
+      <span style="color:#94A3B8;font-size:11px">→ Realm Jan-Launch mit SCOP 7,0 arbeitet bei ~95% des Carnot-Limits!</span>
+    </div>
+
+    <div class="hl-amber"><strong>Warum ist das wichtig für dein Verkaufsgespräch?</strong>
+    Wenn ein Profi sagt „SCOP 7 ist nicht möglich" – dann kannst du antworten: „Das Carnot-Limit bei –7°C Außen und 35°C Vorlauf liegt bei 7,33. Realm arbeitet bei 95% davon. Das ist physikalisch möglich und messtechnisch nachgewiesen."</div>
+
+    <h3>Warum sinkt die Effizienz bei Kälte?</h3>
+    <p>Je größer der Temperaturunterschied zwischen Außenluft und Vorlauftemperatur, desto mehr Arbeit muss der Kompressor leisten. Bei –15 °C Außen und 55 °C Vorlauf ist der Temperaturhub 70 K – bei +7 °C und 35 °C sind es nur 28 K. Deshalb ist Fußbodenheizung (35 °C Vorlauf) so viel effizienter als alte Radiatoren (70 °C).</p>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="val">70%</div><div class="lbl">der Wärme kommt kostenlos aus der Außenluft</div></div>
+      <div class="stat"><div class="val">30%</div><div class="lbl">ist bezahlter Strom</div></div>
+      <div class="stat"><div class="val">–30°C</div><div class="lbl">Realm TRUTH Betriebsgrenze Außenluft</div></div>
+      <div class="stat"><div class="val">75°C</div><div class="lbl">Maximale Vorlauftemperatur</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">🌡️</span>Temperaturbegriffe die du kennen musst</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Begriff</th><th>Definition</th><th>Typischer Wert</th><th>Bedeutung</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Vorlauftemperatur (VL)</strong></td><td>Temperatur des Wassers, das das Gerät verlässt</td><td>35–75 °C</td><td>Je niedriger, desto effizienter</td></tr>
+          <tr><td><strong>Rücklauftemperatur (RL)</strong></td><td>Temperatur des Wassers, das zurückkommt</td><td>VL –5 bis –10 K</td><td>Spreizung = Systemeffizienz</td></tr>
+          <tr><td><strong>Spreizung</strong></td><td>Differenz VL – RL</td><td>5–10 K</td><td>Hydraulischer Abgleich wichtig</td></tr>
+          <tr><td><strong>Verdampfungstemperatur</strong></td><td>Temperatur im Verdampfer (kältemittelseitig)</td><td>–15 bis –5 °C</td><td>Immer niedriger als Außenluft</td></tr>
+          <tr><td><strong>Kondensationstemperatur</strong></td><td>Temperatur im Kondensator (kältemittelseitig)</td><td>40–80 °C</td><td>Immer höher als Vorlauf</td></tr>
+          <tr><td><strong>Überhitzung</strong></td><td>Temperatur über Siedepunkt am Verdampferausgang</td><td>5–8 K</td><td>Schützt Kompressor vor Flüssigkeit</td></tr>
+          <tr><td><strong>Unterkühlung</strong></td><td>Temperatur unter Kondensationspunkt</td><td>3–5 K</td><td>Verbessert Enthalpiegefälle</td></tr>
+          <tr><td><strong>Heizgrenztemperatur</strong></td><td>Außentemperatur ab der keine Heizung nötig</td><td>+15 bis +18 °C</td><td>Auslegungspunkt</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <div></div>
+    <button class="btn btn-primary" onclick="goSec(1)">Weiter: Kältekreislauf →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 1 ══ -->
+<div class="section" id="sec1">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:22%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">🔄</span>Der Kältekreislauf – Schritt für Schritt</div>
+    <p>Der Kältekreislauf ist das Herzstück jeder Wärmepumpe. Er besteht aus vier Hauptprozessen, die kontinuierlich und kreisförmig ablaufen. Das Kältemittel R290 durchläuft dabei alle vier Aggregatzustände.</p>
+
+    <div class="diagram">
+      <div class="cycle">
+        <div class="cycle-step">
+          <div class="cs-num">1</div>
+          <div class="cs-icon">❄️</div>
+          <div class="cs-title">VERDAMPFEN</div>
+          <div class="cs-temp">–15 bis –5 °C</div>
+          <div class="cs-desc">Kältemittel nimmt Wärme aus Außenluft auf, siedet bei Niederdruck</div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cs-num">2</div>
+          <div class="cs-icon">⚡</div>
+          <div class="cs-title">VERDICHTEN</div>
+          <div class="cs-temp">+40 bis +90 °C</div>
+          <div class="cs-desc">Kompressor erhöht Druck &amp; Temperatur des Dampfes</div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cs-num">3</div>
+          <div class="cs-icon">🔥</div>
+          <div class="cs-title">KONDENSIEREN</div>
+          <div class="cs-temp">+40 bis +80 °C</div>
+          <div class="cs-desc">Kältemittel gibt Wärme an Heizwasser ab, verflüssigt sich</div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cs-num">4</div>
+          <div class="cs-icon">💨</div>
+          <div class="cs-title">ENTSPANNEN</div>
+          <div class="cs-temp">Druckabfall</div>
+          <div class="cs-desc">Expansionsventil senkt Druck, Kältemittel kühlt stark ab</div>
+        </div>
+        <div class="cycle-arrow">→ 1</div>
+      </div>
+    </div>
+
+    <h3>Schritt 1: Verdampfung im Verdampfer</h3>
+    <p>Das flüssige R290 kommt mit einem sehr niedrigen Druck (~4–6 bar) und entsprechend niedriger Siedetemperatur (~–12 °C) im Plattenwärmetauscher (Verdampfer) an. Hier strömt gleichzeitig Außenluft (z.B. +2 °C) vorbei. Da die Luft wärmer ist als das Kältemittel, fließt Wärmeenergie von der Luft ins Kältemittel. Das Kältemittel verdampft vollständig.</p>
+    <div class="hl-blue"><strong>Für Profis:</strong> Das R290 verlässt den Verdampfer mit ca. 5–8 K Überhitzung (Superheating). Das ist wichtig: Ohne Überhitzung könnte flüssiges Kältemittel in den Kompressor gelangen – das würde ihn sofort zerstören (Flüssigkeitsschlag).</div>
+
+    <h3>Schritt 2: Verdichtung im Kompressor</h3>
+    <p>Der <strong>Inverter-Doppelrotations-Scrollkompressor</strong> (bei Realm: DC-Inverter-Zwillingsrotationstyp) saugt das überhitzte Kältemittelgas an und verdichtet es auf Hochdruck (~18–25 bar). Durch die Verdichtung steigt die Temperatur stark an – von ca. –5 °C auf 80–90 °C. Dieser Prozess verbraucht elektrischen Strom – das ist die einzige externe Energiezufuhr.</p>
+    <div class="hl-amber"><strong>Inverter-Technologie:</strong> Statt mit fester Drehzahl (An/Aus) läuft ein Inverter-Kompressor mit variabler Drehzahl. Das spart 20–30 % Strom gegenüber On/Off-Kompressoren und verlängert die Lebensdauer erheblich.</div>
+
+    <h3>Schritt 3: Kondensation im Kondensator/Wärmetauscher</h3>
+    <p>Das heiße Hochdruckgas strömt in den Kondensator – bei Realm: ein Plattenwärmetauscher von <strong>SWEP/Alfa Laval</strong>. Hier überträgt das Kältemittel seine Wärme an das Heizwasser. Das Kältemittel kondensiert und wird wieder flüssig. Das Heizwasser erwärmt sich von z.B. 30 °C auf 35–75 °C (je nach Einstellung).</p>
+
+    <h3>Schritt 4: Entspannung im Expansionsventil</h3>
+    <p>Das flüssige Hochdruck-Kältemittel strömt durch das <strong>elektronische Expansionsventil (EEV)</strong> – bei Realm: DANFOSS ETS-Ventil. Der Druck fällt schlagartig ab, die Temperatur sinkt, und der Kreislauf beginnt von vorne.</p>
+    <div class="hl"><strong>EEV vs. Thermostatisches Expansionsventil (TEV):</strong> Das elektronische Ventil (EEV) wird von der Steuerungsplatine geregelt und reagiert viel präziser auf Lastschwankungen. Bei Inverter-Kompressoren ist ein EEV Pflicht.</div>
+
+    <h3>Der Economizer-Kreislauf (Flash-Tank / Intermediate Injection)</h3>
+    <p>Realm TRUTH-Modelle verfügen über einen <strong>Economizer-Kreislauf</strong>. Dabei wird ein Teil des flüssigen Kältemittels nach dem Kondensator in einem Zwischenbehälter (Flash-Tank) entspannt. Das entstehende Kältegas wird direkt in eine mittlere Druckstufe des Kompressors eingespritzt. Das erhöht die Heizleistung bei Kälte (–20 bis –30 °C) um 15–25 % und ermöglicht die hohen Vorlauftemperaturen bis 75 °C.</p>
+    <div class="hl"><strong>Deshalb kann Realm bis –30°C arbeiten:</strong> Ohne Economizer bricht die Heizleistung bei tiefen Außentemperaturen stark ein, da der Kompressor zu viel Arbeit leisten müsste. Der Economizer entlastet ihn und hält die Effizienz aufrecht.</div>
+
+    <h3>Druckniveaus in der Anlage</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Position</th><th>Zustand</th><th>Druck (R290)</th><th>Temperatur ca.</th></tr></thead>
+        <tbody>
+          <tr><td>Verdampfereingang</td><td>Flüssig/Nass</td><td>4–6 bar</td><td>–15 bis –5 °C</td></tr>
+          <tr><td>Verdampferausgang</td><td>Überhitzter Dampf</td><td>4–6 bar</td><td>–10 bis +0 °C</td></tr>
+          <tr><td>Kompressorausgang</td><td>Heißdampf</td><td>18–25 bar</td><td>70–95 °C</td></tr>
+          <tr><td>Kondensatoreingang</td><td>Heißdampf</td><td>18–25 bar</td><td>70–90 °C</td></tr>
+          <tr><td>Kondensatorausgang</td><td>Unterkühlte Flüssigkeit</td><td>18–25 bar</td><td>35–60 °C</td></tr>
+          <tr><td>Nach EEV</td><td>Nassdampf</td><td>4–6 bar</td><td>–15 bis –5 °C</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn" onclick="goSec(0)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goSec(2)">Weiter: Komponenten →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 2 ══ -->
+<div class="section" id="sec2">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:33%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">🔧</span>Alle Hauptkomponenten – was sie tun und warum Qualität wichtig ist</div>
+    <p>Eine Luft-Wasser-Wärmepumpe besteht aus ca. 40 Einzelkomponenten. Diese acht sind entscheidend für Effizienz, Zuverlässigkeit und Lebensdauer.</p>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="cc-icon">⚙️</div>
+      <div class="cc-title">Kompressor</div>
+      <div class="cc-brand">DC-Inverter Doppelrotations-Scrolltyp</div>
+      <div class="cc-desc">Das Herzstück. Verdichtet das Kältemittelgas. Der DC-Inverter läuft mit variabler Drehzahl (10–120 Hz), spart 20–30% Strom vs. On/Off. Lebensdauer: 80.000+ Betriebsstunden bei korrekter Installation.</div>
+      <div class="cc-badge"><span class="badge bg">A-Klasse Effizienz</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">🔩</div>
+      <div class="cc-title">Plattenwärmetauscher (Verdampfer)</div>
+      <div class="cc-brand">SWEP / Alfa Laval</div>
+      <div class="cc-desc">Überträgt Wärme von der Außenluft ans Kältemittel. Gelöteter Plattenwärmetauscher aus Edelstahl. Alfa Laval ist Weltmarktführer für Wärmetauscher – keine Korrosion, keine Ablagerungen, 25+ Jahre Lebensdauer.</div>
+      <div class="cc-badge"><span class="badge bb">Weltmarktführer</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">💧</div>
+      <div class="cc-title">Plattenwärmetauscher (Kondensator)</div>
+      <div class="cc-brand">SWEP / Alfa Laval</div>
+      <div class="cc-desc">Überträgt Wärme vom Kältemittel ans Heizwasser. Gleiche Bauart wie Verdampfer. Entscheidend für die maximal erreichbare Vorlauftemperatur. Realm: bis 75°C möglich dank optimierter Kanalgeometrie.</div>
+      <div class="cc-badge"><span class="badge bb">Weltmarktführer</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">🎛️</div>
+      <div class="cc-title">Elektronisches Expansionsventil (EEV)</div>
+      <div class="cc-brand">DANFOSS ETS</div>
+      <div class="cc-desc">Regelt den Kältemitteldurchfluss präzise. Öffnet/schließt in Millisekunden. Arbeitet mit der Steuerplatine zusammen um Überhitzung konstant zu halten. Danfoss ETS gilt als Industriestandard.</div>
+      <div class="cc-badge"><span class="badge bb">Industriestandard</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">💨</div>
+      <div class="cc-title">Axialventilator</div>
+      <div class="cc-brand">EC-Motor (bürstenlos)</div>
+      <div class="cc-desc">Fördert Außenluft über den Lamellenwärmetauscher. EC-Motor (elektronisch kommutiert) spart 30–50% Strom vs. klassischer AC-Motor. Variable Drehzahl, leise Betriebspunkte. Geräuschpegel: 52–58 dB(A).</div>
+      <div class="cc-badge"><span class="badge bg">EC-Motor</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">🌀</div>
+      <div class="cc-title">Lamellenwärmetauscher (Außen)</div>
+      <div class="cc-brand">Aluminium/Kupfer</div>
+      <div class="cc-desc">Großflächiger Wärmetauscher durch den die Außenluft strömt. Kupferrohre mit aufgepressten Aluminiumlamellen. Beschichtung gegen Salznebel wichtig in Küstennähe. Bei Frost: automatische Abtauung.</div>
+      <div class="cc-badge"><span class="badge ba">Alu/Kupfer</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">🔄</div>
+      <div class="cc-title">Heizungspumpe</div>
+      <div class="cc-brand">WILO / SHIMGE</div>
+      <div class="cc-desc">Umwälzt das Heizwasser im Sekundärkreis. Variable Drehzahl, passt sich dem Wärmebedarf an. WILO ist Weltmarktführer für Gebäudepumpen. Eingebaut in die Einheit – kein separater Kauf nötig.</div>
+      <div class="cc-badge"><span class="badge bb">Integriert</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">🧠</div>
+      <div class="cc-title">Steuerplatine / Controller</div>
+      <div class="cc-brand">Realm Eigenentwicklung</div>
+      <div class="cc-desc">Das Gehirn der Anlage. Regelt Kompressordrehzahl, EEV-Öffnung, Ventilatorleistung, Abtauung und kommuniziert mit externen Systemen (Modbus, Ethernet). Ferndiagnose über Cloud möglich.</div>
+      <div class="cc-badge"><span class="badge bp">Smart Control</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">🛡️</div>
+      <div class="cc-title">4-Wege-Ventil</div>
+      <div class="cc-brand">Reversierventil</div>
+      <div class="cc-desc">Ermöglicht den Wechsel zwischen Heiz- und Kühlbetrieb durch Umkehr der Kältemittelströmung. Wichtig: Auch für die Abtaufunktion – im Abtaubetrieb wird das Gerät kurz in den Kühlmodus geschaltet.</div>
+      <div class="cc-badge"><span class="badge ba">Reversibel</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">🔌</div>
+      <div class="cc-title">Schaltschütze / Leistungselektronik</div>
+      <div class="cc-brand">SCHNEIDER Electric</div>
+      <div class="cc-desc">Schalten hohe Ströme für Kompressor und Heizstab. SCHNEIDER ist global für Schaltanlagen bekannt. Überlastschutz, Phasenwächter, Hochdruck- und Niederdruckpressostat als Sicherheitskette.</div>
+      <div class="cc-badge"><span class="badge bb">SCHNEIDER</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">🌡️</div>
+      <div class="cc-title">Sensoren (8–12 Stück)</div>
+      <div class="cc-brand">NTC / PT1000</div>
+      <div class="cc-desc">Temperatur an Außenluft, Vor-/Rücklauf, Kältemittel-Saugseite/-Druckseite, Kompressorausgang. Drucksensoren für Hoch- und Niederdruck. Alle Werte gehen in die Steuerung zur Regeloptimierung.</div>
+      <div class="cc-badge"><span class="badge ba">Vollständig</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="cc-icon">⚡</div>
+      <div class="cc-title">Elektrischer Heizstab (optional)</div>
+      <div class="cc-brand">PTC / Tauchsieder</div>
+      <div class="cc-desc">Sicherheits-Backup bei Extremkälte unter –25 °C oder Defrost. Realm: 3–6 kW elektrische Direktheizung als Reserve. Tritt nur in Ausnahme-Situationen in Betrieb. Erhöht Betriebssicherheit.</div>
+      <div class="cc-badge"><span class="badge br">Backup only</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">🏗️</span>Gehäuse, Schutzklassen und Aufbau</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Merkmal</th><th>Realm TRUTH Spezifikation</th><th>Bedeutung für Installateure</th></tr></thead>
+        <tbody>
+          <tr><td>Gehäusematerial</td><td>Galvanisierter Stahl, pulverbeschichtet (RAL 9003/7035)</td><td>Korrosionsbeständig, 15+ Jahre</td></tr>
+          <tr><td>Schutzklasse</td><td>IPX4 (Spritzwasserschutz allseitig)</td><td>Außenaufstellung ohne Überdach möglich</td></tr>
+          <tr><td>Luftführung</td><td>Front-Ansaugung, Top-Ausblasung</td><td>Kein Kurzschluss bei Wandmontage</td></tr>
+          <tr><td>Kältemittelanschlüsse</td><td>Vollständig verdichtet, kein Splitbetrieb</td><td>Keine R290-Befüllung vor Ort nötig</td></tr>
+          <tr><td>Hydraulikanschlüsse</td><td>G1¼" Innengewinde, oben oder seitlich</td><td>Flexibel für verschiedene Installationssituationen</td></tr>
+          <tr><td>Elektroanschluss</td><td>400V/3-Ph oder 230V/1-Ph je nach Modell</td><td>03- und 04-Modell: Haushaltsstrom reicht</td></tr>
+          <tr><td>Geräuschpegel</td><td>52–58 dB(A) bei 1m (je nach Modell)</td><td>Unter Grenzwert für Wohnbebauung (60 dB)</td></tr>
+          <tr><td>Abtaufunktion</td><td>Intelligent adaptiv + Reversierbetrieb</td><td>Minimale Unterbrechungszeiten, kein Warmwasserverlust</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hl"><strong>Profi-Frage: „Wie wird die Abtauung geregelt?"</strong><br>
+    Realm TRUTH nutzt eine adaptive Abtauung: Die Steuerung misst kontinuierlich die Temperaturdifferenz über den Lamellenwärmetauscher. Fällt sie unter einen Grenzwert (Vereisungsindikator), startet die Abtauung. Methode: 4-Wege-Ventil-Umkehr (Heißgas-Abtauung) – kein elektrischer Heizstab nötig. Dauer: 3–8 Minuten. Während der Abtauung liefert der Pufferspeicher die Wärme.</div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn" onclick="goSec(1)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goSec(3)">Weiter: R290 Kältemittel →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 3 ══ -->
+<div class="section" id="sec3">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:44%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">🌿</span>R290 – Das Kältemittel der Zukunft</div>
+    <p>R290 ist die chemische Bezeichnung für <strong>Propan (C₃H₈)</strong>. Es ist ein natürliches Kältemittel, das seit den 1800er Jahren bekannt ist und erst durch die Klimaschutzdiskussion wieder in den Fokus gerückt ist.</p>
+
+    <h3>Physikalische Eigenschaften von R290</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Eigenschaft</th><th>R290 (Propan)</th><th>R32 (Difluormethan)</th><th>R410A (Gemisch)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GWP (100 Jahre)</strong></td><td><span class="badge bg">3</span></td><td><span class="badge ba">675</span></td><td><span class="badge br">2.088</span></td></tr>
+          <tr><td><strong>ODP (Ozonabbau)</strong></td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td><strong>Siedepunkt (1 bar)</strong></td><td>–42,1 °C</td><td>–51,7 °C</td><td>–51,6 °C</td></tr>
+          <tr><td><strong>Sicherheitsklasse</strong></td><td><span class="badge ba">A3 – leicht brennbar</span></td><td><span class="badge bg">A2L – schwach brennbar</span></td><td><span class="badge bg">A1 – nicht brennbar</span></td></tr>
+          <tr><td><strong>Füllmenge (Wärmepumpe)</strong></td><td>0,3–2,5 kg</td><td>1,5–4 kg</td><td>2–5 kg</td></tr>
+          <tr><td><strong>Wärmeübertragung</strong></td><td>Sehr gut</td><td>Gut</td><td>Mittel</td></tr>
+          <tr><td><strong>Kältemittelpreis</strong></td><td>~3 €/kg</td><td>~8 €/kg</td><td>~15 €/kg (steigend)</td></tr>
+          <tr><td><strong>F-Gas-Regulierung</strong></td><td>Nicht betroffen</td><td>Stark betroffen</td><td>Auslaufend</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hl"><strong>Thermodynamischer Vorteil von R290:</strong> R290 hat eine sehr hohe Wärmekapazität und exzellente Wärmeübertragungseigenschaften. Das bedeutet: Für die gleiche Heizleistung braucht man weniger Kältemittelmasse als mit R32 oder R410A. Die geringere Füllmenge reduziert das Sicherheitsrisiko trotz Brennbarkeit.</div>
+
+    <h3>Warum brennt R290 – und ist das gefährlich?</h3>
+    <p>R290 ist leicht brennbar (Sicherheitsklasse A3). Die untere Explosionsgrenze (UEG) liegt bei 2,1 Vol%, die obere bei 9,5 Vol%. Das klingt bedrohlich, ist es in der Praxis aber nicht:</p>
+    <ul>
+      <li>Die Füllmengen in Wärmepumpen sind auf max. 150g–2,1 kg begrenzt (Norm EN 378)</li>
+      <li>Wärmepumpen sind vollständig hermetisch geschlossen – R290 kommt nie mit Luft in Kontakt</li>
+      <li>Im Außenbereich installiert: Selbst bei Leckage verteilt sich R290 sofort in der Umgebungsluft</li>
+      <li>R290 ist leichter als Luft – es steigt auf und verteilt sich, sammelt sich nicht in Bodennähe</li>
+      <li>Elektrische Komponenten haben IP-Schutz und sind zündquellenfrei ausgeführt</li>
+    </ul>
+
+    <div class="hl-amber"><strong>Profi-Frage: „Darf R290 auch in Innenräumen eingebaut werden?"</strong><br>
+    Ja, aber mit Einschränkungen. Die Norm IEC 60335-2-40 regelt die maximale R290-Füllmenge in Abhängigkeit von der Raumgröße. Bei Außen-Luft/Wasser-Wärmepumpen (split) ist der R290-Kreislauf vollständig außen – kein Problem. Bei Innengeräten gilt: Raumgröße × 0,044 kg/m² = max. Füllmenge. Realm TRUTH ist als Außengerät konzipiert – keine Einschränkung.</div>
+
+    <h3>Warum kann R290 höhere Vorlauftemperaturen erreichen?</h3>
+    <p>R290 hat einen günstigeren Dampfdruckverlauf als R32 oder R410A. Bei hohen Verflüssigungstemperaturen (z.B. für 75 °C Vorlauf) erreicht R290 noch akzeptable Druckverhältnisse, während R32 bei diesen Drücken außerhalb seines optimalen Arbeitsbereichs liegt. Das erklärt, warum Realm TRUTH 75 °C Vorlauf schafft – R32-Geräte stoppen typisch bei 65 °C.</p>
+
+    <h3>Qualifikation des Installateurs – der Kälteschein</h3>
+    <div class="hl-red"><strong>Wichtig für dein Gespräch:</strong> Nur Betriebe mit gültigem Kälteschein nach §10 Chemikalien-Klimaschutzverordnung (ChemKlimaschutzV) dürfen R290-Anlagen installieren, warten und reparieren. Das ist Pflicht – kein Kann. REALM HEROES-Partner werden von uns geschult und beim Kälteschein-Erwerb unterstützt.</div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Kälteschein-Kategorie</th><th>Berechtigung</th><th>Bedeutung für R290</th></tr></thead>
+        <tbody>
+          <tr><td>Kategorie I (vollständig)</td><td>Alle Kälteanlagen, alle Füllmengen</td><td>Uneingeschränkt für Realm TRUTH</td></tr>
+          <tr><td>Kategorie II</td><td>bis 3 kg F-Gas-Äquivalent (entfällt für R290)</td><td>Nicht zutreffend bei natürlichen Kältemitteln</td></tr>
+          <tr><td>Kategorie III</td><td>Nur Dichtheitsprüfung</td><td>Unzureichend für Realm TRUTH</td></tr>
+          <tr><td>Kategorie IV</td><td>Nur abgedichtete Systeme</td><td>Nicht ausreichend</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Die EU-F-Gas-Verordnung und ihre Auswirkungen</h3>
+    <p>Die EU-F-Gas-Verordnung 2024 (Revision der Verordnung 517/2014) sieht einen stufenweisen Phase-Down von fluorierten Treibhausgasen vor. Ab 2025–2032 werden HFC-Kältemittel wie R32 und R410A schrittweise verboten:</p>
+    <ul>
+      <li><strong>2025:</strong> Keine neuen Geräte mit GWP > 750 in bestimmten Kategorien</li>
+      <li><strong>2027:</strong> Erweiterung auf weitere Kategorien</li>
+      <li><strong>2032:</strong> Weitreichendes Verbot von HFCs in Wärmepumpen</li>
+    </ul>
+    <div class="hl"><strong>Realm-Vorteil:</strong> R290 (GWP 3) ist von allen F-Gas-Regulierungen ausgenommen. Realm TRUTH ist heute schon zukunftssicher. Viessmann, Bosch und Vaillant müssen ihre gesamte Produktlinie umstellen – das kostet 5–10 Jahre und Milliarden Euro.</div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn" onclick="goSec(2)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goSec(4)">Weiter: Leistung &amp; SCOP →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 4 ══ -->
+<div class="section" id="sec4">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:55%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">📊</span>Leistung, SCOP, COP – Was bedeuten die Kennzahlen wirklich?</div>
+
+    <h3>COP – Coefficient of Performance</h3>
+    <p>Der COP ist der <strong>momentane Wirkungsgrad</strong> bei definierten Bedingungen. Er gibt an, wie viel Wärme eine Wärmepumpe pro eingesetztem kW Strom produziert – zu einem bestimmten Zeitpunkt und bei genau definierten Außen- und Vorlauftemperaturen.</p>
+    <div class="formula">
+      <span class="fvar">COP</span> <span class="fop">=</span> <span class="fvar">Heizleistung [kW]</span> <span class="fop">/</span> <span class="fvar">Stromaufnahme [kW]</span><br>
+      <span style="color:#94A3B8">Beispiel: 8,5 kW Heizleistung / 2,0 kW Strom = COP 4,25</span>
+    </div>
+
+    <h3>SCOP – Seasonal COP (Jahresarbeitszahl)</h3>
+    <p>Der SCOP ist der <strong>gewichtete Jahresdurchschnitt</strong> des COP über alle auftretenden Außentemperaturen. Er ist der wichtigere Wert für die Praxis, da er zeigt, was eine Anlage im realen Betrieb über ein Jahr leistet.</p>
+
+    <div class="hl-blue"><strong>Norm EN 14825:</strong> Der SCOP wird nach einer standardisierten Messmethode berechnet. Es werden Messungen bei verschiedenen Außentemperaturen (–7 °C, +2 °C, +7 °C, +12 °C) durchgeführt und gewichtet nach der Häufigkeit dieser Temperaturen in der Referenzklimezone (mittleres Europa) gemittelt.</div>
+
+    <h3>Warum misst Realm bei –7°C – der „German Truth Standard"</h3>
+    <p>Die Norm erlaubt es, den SCOP-Nennpunkt bei A7/W35 (7 °C Außen, 35 °C Vorlauf) anzugeben. Das ist die günstigste Bedingung für die Wärmepumpe. Realm gibt zusätzlich die Leistung bei <strong>A–7/W35</strong> an – das entspricht dem deutschen Durchschnittswinter. Das zeigt: Realm hat nichts zu verbergen.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Messpunkt</th><th>Realm TRUTH 06</th><th>Typischer Wettbewerber</th><th>Differenz</th></tr></thead>
+        <tbody>
+          <tr><td>A20/W35 (Spitzeneffizienz)</td><td>5,87</td><td>5,10</td><td>+15%</td></tr>
+          <tr><td>A7/W35 (EU-Norm)</td><td>4,44</td><td>4,20</td><td>+6%</td></tr>
+          <tr><td>A2/W35 (typischer Winter)</td><td>3,98</td><td>3,60</td><td>+11%</td></tr>
+          <tr><td>A–7/W35 (German Truth)</td><td>3,31</td><td>2,70</td><td>+23%</td></tr>
+          <tr><td>A–15/W35 (Extremkälte)</td><td>2,65</td><td>1,90*</td><td>+39%</td></tr>
+          <tr><td>A7/W55 (Radiatoren)</td><td>3,05</td><td>2,75</td><td>+11%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--muted)">*Viele Wettbewerber schalten unter –10°C auf Elektroheizbetrieb um (COP 1,0)</p>
+
+    <h3>Die SCOP 7,0 Wärmepumpe – Januar 2026 Launch</h3>
+    <div class="hl"><strong>Weltrekord-Effizienz:</strong> Realm launcht im Januar 2026 eine neue Generation mit SCOP 7,0 – gemessen unter realen deutschen Bedingungen. Das entspricht 95% des theoretischen Carnot-Limits bei Standardbedingungen. Ermöglicht durch: Zweistufige Verdichtung, Economizer, neue Plattenwärmetauscher-Generation und optimiertes Kältemittelmanagement.</div>
+
+    <div style="padding:1rem 0">
+      <h4>SCOP-Vergleich Januar 2026 Wettbewerb</h4>
+      <div class="scoprow"><span class="slabel">🏆 Realm Jan-2026</span><div class="sbar scop-realm" style="width:280px">SCOP 7,0</div></div>
+      <div class="scoprow"><span class="slabel">Lambda (DE)</span><div class="sbar scop-comp" style="width:200px">~5,0</div></div>
+      <div class="scoprow"><span class="slabel">Viessmann Vitocal</span><div class="sbar scop-comp" style="width:192px">~4,8</div></div>
+      <div class="scoprow"><span class="slabel">Vaillant aroTHERM</span><div class="sbar scop-comp" style="width:188px">~4,7</div></div>
+      <div class="scoprow"><span class="slabel">LG Therma V</span><div class="sbar scop-comp2" style="width:180px">~4,5</div></div>
+      <div class="scoprow"><span class="slabel">Hisense Hi-Therma</span><div class="sbar scop-comp2" style="width:176px">~4,4</div></div>
+      <div class="scoprow"><span class="slabel">Bosch Compress</span><div class="sbar scop-comp2" style="width:172px">~4,3</div></div>
+    </div>
+
+    <h3>Heizleistung vs. Nennleistung – was sagen die Modellbezeichnungen?</h3>
+    <p>Die Zahl in der Modellbezeichnung (z.B. RMAW-<strong>06</strong>ZR1-V) gibt die <strong>Nennheizleistung bei A7/W35 in kW</strong> an. Das ist aber nicht die maximale Leistung! Realm TRUTH 06 liefert bis zu 22,5 kW Spitzenleistung.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Modell</th><th>Nennleistung A7/W35</th><th>Max. Leistung</th><th>Min. Leistung</th><th>Modulationsbereich</th></tr></thead>
+        <tbody>
+          <tr><td>RMAW-03ZR1-V</td><td>3,0 kW</td><td>12,0 kW</td><td>1,5 kW</td><td>50–400%</td></tr>
+          <tr><td>RMAW-04ZR1-V</td><td>3,6 kW</td><td>14,0 kW</td><td>1,8 kW</td><td>50–389%</td></tr>
+          <tr><td>RMAW-04ZR3-V</td><td>4,6 kW</td><td>20,5 kW</td><td>2,3 kW</td><td>50–446%</td></tr>
+          <tr><td>RMAW-05ZR1-V</td><td>5,0 kW</td><td>22,5 kW</td><td>2,5 kW</td><td>50–450%</td></tr>
+          <tr><td>RMAW-06ZR1-V</td><td>5,5 kW</td><td>22,5 kW</td><td>2,7 kW</td><td>49–409%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hl-amber"><strong>Profi-Frage: „Warum ist die Nennleistung so viel kleiner als die Maximalleistung?"</strong><br>
+    Weil Inverter-Wärmepumpen modulieren. Bei +7°C Außen braucht ein 150 m²-Haus vielleicht nur 3 kW – da läuft die Pumpe auf 40% Leistung und hält den COP maximal. Bei –10°C werden alle 20 kW gebraucht. Das spart Strom und vermeidet häufiges Ein-/Ausschalten (Takten), das den Kompressor belastet.</div>
+
+    <h3>Heizlastberechnung nach EN 12831 – was Installateure immer fragen</h3>
+    <p>Bevor eine Wärmepumpe dimensioniert wird, muss die Heizlast des Gebäudes berechnet werden. Das ist die Wärmemenge in kW, die bei der Normaußentemperatur (für DE: –12 °C) benötigt wird.</p>
+    <div class="formula">
+      <span class="fvar">Q_Heizlast [kW]</span> <span class="fop">=</span> <span class="fvar">A_Gebäude [m²]</span> <span class="fop">×</span> <span class="fvar">q_spez [W/m²]</span> <span class="fop">/</span> <span class="fval">1000</span><br>
+      <span style="color:#94A3B8">q_spez: Neubau ~25 W/m², KfW55 ~30 W/m², unsanierter Altbau ~80–120 W/m²</span><br>
+      <span style="color:#94A3B8">Beispiel: 150 m² Altbau: 150 × 100 / 1000 = <span style="color:#FCD34D">15 kW</span> → RMAW-05 passt</span>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn" onclick="goSec(3)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goSec(5)">Weiter: Hydraulik &amp; Einbau →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 5 ══ -->
+<div class="section" id="sec5">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:66%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">💧</span>Hydraulik, Einbau &amp; Einbauvoraussetzungen</div>
+
+    <h3>Der Hydraulikkreis – Primär und Sekundär</h3>
+    <p>Eine Luft-Wasser-Wärmepumpe hat zwei Kreise: Den <strong>Kältemittelkreis (Primärkreis)</strong> ist vollständig im Außengerät eingebaut. Der <strong>Heizwasserkreis (Sekundärkreis)</strong> verbindet die Wärmepumpe mit dem Gebäude.</p>
+
+    <div class="diagram">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center">
+        <div style="background:#fff;border-radius:10px;padding:1rem;border:2px solid var(--blue-deep)">
+          <div style="font-weight:800;color:var(--blue-deep);margin-bottom:.5rem">🔵 PRIMÄRKREIS (Kältemittel)</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.8">
+            Verdampfer → Kompressor → Kondensator → EEV → Verdampfer<br>
+            <strong>R290, 4–25 bar</strong><br>
+            Vollständig im Gerät<br>
+            Keine externe Verrohrung
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:10px;padding:1rem;border:2px solid var(--green-dark)">
+          <div style="font-weight:800;color:var(--green-dark);margin-bottom:.5rem">🟢 SEKUNDÄRKREIS (Heizwasser)</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.8">
+            Wärmepumpe → Pufferspeicher → Verteiler → Heizkörper/FBH → WP<br>
+            <strong>Wasser/Glykol, 1–3 bar</strong><br>
+            Installateur verlegt Rohre<br>
+            Hydraulischer Abgleich nötig
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Wärmeabgabesysteme – alle Optionen im Detail</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>System</th><th>Vorlauftemp.</th><th>SCOP mit Realm</th><th>Anforderung</th><th>Ideal für</th></tr></thead>
+        <tbody>
+          <tr><td>Fußbodenheizung</td><td>28–35 °C</td><td><span class="badge bg">Optimal</span></td><td>Hydraul. Abgleich</td><td>Neubau, sanierter Altbau</td></tr>
+          <tr><td>Niedertemp.-Wand-/Deckenheizung</td><td>30–40 °C</td><td><span class="badge bg">Sehr gut</span></td><td>Spezial-Heizkörper</td><td>Neubau</td></tr>
+          <tr><td>Moderne Niedertemp.-Radiatoren</td><td>45–55 °C</td><td><span class="badge bg">Gut</span></td><td>Abgleich + größere HK</td><td>Sanierter Altbau</td></tr>
+          <tr><td>Alte Radiatoren (überdimensioniert)</td><td>55–65 °C</td><td><span class="badge ba">Akzeptabel</span></td><td>Heizlastprüfung</td><td>Altbau mit großen HK</td></tr>
+          <tr><td>Konvektoren / Fan Coils</td><td>40–50 °C</td><td><span class="badge bg">Gut + Kühlung</span></td><td>Kein Wasserkreis nötig</td><td>Gewerbe, Büro, Hallen</td></tr>
+          <tr><td>Split-Klimageräte (Luft-Luft)</td><td>Kein Wasser</td><td><span class="badge bb">Flexibel</span></td><td>Kein Rohrsystem</td><td>Bestand ohne Heizkreis</td></tr>
+          <tr><td>Radiatoren + Warmwasser</td><td>60–75 °C</td><td><span class="badge ba">Notlösung</span></td><td>75°C Realm TRUTH nötig</td><td>Altbau ohne Sanierung</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hl-amber"><strong>Profi-Frage: „Was ist der hydraulische Abgleich und warum ist er Pflicht?"</strong><br>
+    Der hydraulische Abgleich stellt sicher, dass alle Heizkörper/Heizkreise gleichmäßig mit Heizwasser versorgt werden. Ohne Abgleich fließt das Wasser den Weg des geringsten Widerstands – die nächsten Heizkörper werden zu warm, die entfernten zu kalt. Wärmepumpen brauchen konstante Durchflussmengen für stabile COP-Werte. Seit 2020 ist der hydraulische Abgleich bei geförderten Sanierungsmaßnahmen Pflichtnachweis gegenüber dem BAFA.</div>
+
+    <h3>Der Pufferspeicher – wann nötig, wann nicht?</h3>
+    <p>Ein Pufferspeicher (50–300 Liter) dient als hydraulische Weiche und Energiepuffer. Er ist bei Inverter-Wärmepumpen mit großem Modulationsbereich oft <strong>nicht zwingend erforderlich</strong>, wird aber empfohlen bei:</p>
+    <ul>
+      <li>Anlagen mit Sperrzeiten des Stromversorgers</li>
+      <li>Gebäuden mit sehr kleiner Heizlast (unter 5 kW) – Gefahr des Taktens</li>
+      <li>Kombination mit Warmwasserbereitung</li>
+      <li>Anlagen mit Solaranlage (PV-Einbindung)</li>
+    </ul>
+
+    <h3>Trinkwarmwasserbereitung (TWW)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Methode</th><th>Temperatur</th><th>Effizienz</th><th>Legionellenschutz</th></tr></thead>
+        <tbody>
+          <tr><td>Wärmepumpe direkt (< 55°C)</td><td>50–55 °C</td><td>COP 2,5–3,5</td><td>Einmal wöchentlich Thermische Desinfektion</td></tr>
+          <tr><td>Wärmepumpe bis 75°C (Realm)</td><td>65–75 °C</td><td>COP 1,8–2,5</td><td>Legionellensicher bei > 60°C</td></tr>
+          <tr><td>Elektro-Heizstab als Boost</td><td>bis 70°C</td><td>COP 1,0</td><td>Direktheizung, sicher</td></tr>
+          <tr><td>Separater WP-Warmwasserspeicher</td><td>55°C</td><td>COP 3,0–4,0</td><td>Einmal wöchentlich Boost</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hl-red"><strong>Legionellen-Profi-Wissen:</strong> Legionellen vermehren sich stark bei 25–45°C. Unter 20°C und über 60°C sterben sie ab. Gesetzlich (DVGW W551) muss die Zirkulationstemperatur im Warmwassernetz mindestens 55°C betragen. Wärmepumpen mit max. 55°C Vorlauf brauchen einen wöchentlichen Legionellen-Boost-Betrieb (elektrischer Heizstab auf 70°C). Realm TRUTH mit 75°C macht das direkt per Wärmepumpe – effizienter und gesetzeskonform.</div>
+
+    <h3>Frostschutz im Heizungskreis</h3>
+    <p>Bei Außenaufstellung muss das Heizungswasser frostsicher sein. Üblich: 25–30% Propylenglykol-Anteil (umweltverträglich, lebensmittelsicher). Das senkt den Gefrierpunkt auf ca. –15 °C. <strong>Achtung:</strong> Glykol reduziert die Wärmekapazität und den Wärmeübergang um ca. 10–15% – das muss bei der Dimensionierung berücksichtigt werden.</p>
+
+    <h3>Installationsregeln für R290 – was Installateure wissen müssen</h3>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Standort und Mindestabstände</h4><p>Mindestens 0,3 m Abstand zu Zündquellen. Nicht unter Fenstern oder Türen (R290 ist leichter als Luft – trotzdem). Keine Installation in geschlossenen Garagen oder Kellern ohne Belüftung. Außenwände bevorzugt.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Kälteschein-Pflicht</h4><p>Installationsbetrieb braucht Kategorie-I-Kälteschein. Alle Kältemittelarbeiten (Drucktest, Spülen, Befüllen) sind bei R290 nach TRBS 2152 durchzuführen. Drucktest mit trockenem Stickstoff (N₂), nie mit Sauerstoff!</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Elektrischer Anschluss</h4><p>FI-Schutzschalter Typ B (Allstromsensitiv) vorgeschrieben für Wärmepumpen mit Frequenzumrichter. LS-Schalter nach Hersteller-Spezifikation. Realm: B16 bei 1-Ph, B20 bei 3-Ph.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Spülen und Befüllen der Heizungsseite</h4><p>Heizungskreis spülen, entlüften, Systemdruck auf 2,0–2,5 bar einstellen. Ausdehnungsgefäß kontrollieren (10% des Systemvolumens). Erste Inbetriebnahme mit Realm-Techniker oder nach Schulung.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Inbetriebnahme und Parametrierung</h4><p>Heizkurve einstellen (Steilheit 0,3–1,5, Fußpunkt 20°C). Betriebsmodus wählen. Druckniveaus prüfen. Daten in Realm-Cloud-Portal eintragen für Ferndiagnose und Garantieaktivierung.</p></div></div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn" onclick="goSec(4)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goSec(6)">Weiter: Regelung &amp; Steuerung →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 6 ══ -->
+<div class="section" id="sec6">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:77%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">🧠</span>Regelung, Steuerung &amp; Smart-Features</div>
+
+    <h3>Die Heizkurve – das wichtigste Regelungselement</h3>
+    <p>Die <strong>Heizkurve</strong> (auch: Heizkennlinie) bestimmt, bei welcher Außentemperatur die Wärmepumpe welche Vorlauftemperatur erzeugen soll. Sie ist das zentrale Stellelement für Effizienz und Komfort.</p>
+    <div class="diagram">
+      <div style="text-align:center;font-size:13px">
+        <div style="background:#fff;border-radius:10px;padding:1rem;border:1px solid var(--border);display:inline-block;text-align:left;min-width:280px">
+          <div style="font-weight:700;margin-bottom:.5rem">Heizkurven-Beispiel (Steilheit 0,6):</div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">Außentemp.</span><span style="color:var(--muted)">Vorlauftemp.</span><span style="color:var(--muted)">COP ca.</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span>+15 °C</span><span>20 °C (aus)</span><span>–</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span>+7 °C</span><span>28 °C</span><span>5,2</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span>0 °C</span><span>33 °C</span><span>4,3</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span>–7 °C</span><span>38 °C</span><span>3,5</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span>–15 °C</span><span>46 °C</span><span>2,8</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0"><span>–20 °C</span><span>52 °C</span><span>2,4</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hl-amber"><strong>Profi-Tipp:</strong> Eine zu steile Heizkurve (z.B. 1,2) führt zu unnötig hohen Vorlauftemperaturen und schlechtem SCOP. Eine zu flache Kurve (0,3) führt zu Unterversorgung bei Kälte. Typisch für gut gedämmte Gebäude: 0,4–0,6. Für Altbau: 0,8–1,2. Die Heizkurve wird in den ersten Wochen nach Inbetriebnahme feinjustiert.</div>
+
+    <h3>Modulierende Regelung – Inverter vs. On/Off</h3>
+    <div class="vs-grid">
+      <div class="vs-card vs-realm">
+        <h4>✅ Realm TRUTH: DC-Inverter</h4>
+        <ul>
+          <li>Drehzahl 10–120 Hz, stufenlos</li>
+          <li>Leistungsanpassung in 1%-Schritten</li>
+          <li>Kein Takten – konstanter Betrieb</li>
+          <li>COP max. bei Teillast (50-70%)</li>
+          <li>Kompressorlebensdauer 80.000+ h</li>
+          <li>Geräusch im Teillastbetrieb ≤ 42 dB</li>
+        </ul>
+      </div>
+      <div class="vs-card vs-comp">
+        <h4>⚠️ On/Off-Kompressor (alt)</h4>
+        <ul>
+          <li>Nur Ein oder Aus – 100% oder 0%</li>
+          <li>Häufiges Takten (bis 6×/h)</li>
+          <li>Anlaufstrom 4–6× Nennstrom</li>
+          <li>COP schlechter durch Anlaufverluste</li>
+          <li>Kompressorlebensdauer 30.000–50.000 h</li>
+          <li>Lärm bei jedem Start-Stop</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Kommunikationsschnittstellen</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Schnittstelle</th><th>Protokoll</th><th>Anwendung</th><th>Realm TRUTH</th></tr></thead>
+        <tbody>
+          <tr><td>Ethernet / LAN</td><td>TCP/IP, HTTP</td><td>Cloud-Fernzugang, App-Steuerung</td><td><span class="badge bg">Ja, Standard</span></td></tr>
+          <tr><td>Modbus RTU</td><td>RS485</td><td>Gebäudeautomation, BMS-Einbindung</td><td><span class="badge bg">Ja</span></td></tr>
+          <tr><td>Modbus TCP</td><td>Ethernet</td><td>Moderne KNX/BACnet-Gateways</td><td><span class="badge bg">Ja</span></td></tr>
+          <tr><td>0-10V Eingang</td><td>Analog</td><td>Externe Sollwertvorgabe</td><td><span class="badge go">Ja</span></td></tr>
+          <tr><td>Potenzialfreier Kontakt</td><td>Digital E/A</td><td>EVU-Sperre, PV-Überschuss</td><td><span class="badge go">Ja</span></td></tr>
+          <tr><td>WLAN</td><td>802.11 b/g/n</td><td>App-Steuerung ohne LAN-Kabel</td><td><span class="badge ba">Optional</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Smart-Grid-Fähigkeit und PV-Einbindung</h3>
+    <p>Realm TRUTH unterstützt SG-Ready (Smart Grid Ready) – ein 2-Bit-Schnittstelle für 4 Betriebszustände. In Kombination mit einer PV-Anlage kann die Wärmepumpe gezielt dann heizen, wenn überschüssiger Solarstrom vorhanden ist. Das senkt die Stromkosten um weitere 20–30%.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>SG-Ready Zustand</th><th>Kontakt 1 / 2</th><th>Bedeutung</th></tr></thead>
+        <tbody>
+          <tr><td>Betrieb gesperrt</td><td>0 / 0</td><td>EVU-Sperre aktiv (Hochlastzeitraum)</td></tr>
+          <tr><td>Normalbetrieb reduziert</td><td>1 / 0</td><td>Energiesparbetrieb</td></tr>
+          <tr><td>Normalbetrieb</td><td>0 / 1</td><td>Standardbetrieb nach Heizkurve</td></tr>
+          <tr><td>Erhöhter Betrieb</td><td>1 / 1</td><td>PV-Überschuss – mehr heizen/laden</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Diagnose und Fernwartung</h3>
+    <p>Realm TRUTH sendet kontinuierlich Betriebsdaten an das Realm Cloud-Portal: Kompressorfrequenz, alle Temperaturen, Drücke, Betriebsstunden, Energieverbrauch, Störcodes. Realm-Service kann 80% der Probleme remote beheben – ohne Vor-Ort-Einsatz. Das spart dem Partner-Betrieb Zeit und Kosten.</p>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="accToggle(this)">
+        <span>🔍 Häufige Fehlercodes und ihre Bedeutung</span>
+        <span class="acc-ico">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Bedeutung</th><th>Ursache</th><th>Maßnahme</th></tr></thead>
+            <tbody>
+              <tr><td>E1</td><td>Hochdruckpressostat ausgelöst</td><td>Kondensationsdruck zu hoch: schmutziger WÜ, zu hohe VL-Temp.</td><td>WÜ reinigen, Betriebsdruck prüfen</td></tr>
+              <tr><td>E2</td><td>Niederdruckpressostat ausgelöst</td><td>Kältemittelmangel, vereister Verdampfer, gesperrtes EEV</td><td>Kältemittelfüllmenge prüfen, Abtauung anstoßen</td></tr>
+              <tr><td>E3</td><td>Kompressor-Überlastschutz</td><td>Zu hohe Druckverhältnisse, Motorschutz angesprochen</td><td>Betriebbedingungen prüfen, Kälteschein-Fachmann</td></tr>
+              <tr><td>E4</td><td>Vorlauf-Temperaturfühler Fehler</td><td>Kabelbruch, schlechter Kontakt, Sensordefekt</td><td>Sensorverbindung prüfen, ggf. tauschen (Iron Stock)</td></tr>
+              <tr><td>E5</td><td>Kommunikationsfehler</td><td>Kabelunterbrechung Innen-Außeneinheit</td><td>Busverbindung und Steckverbinder prüfen</td></tr>
+              <tr><td>F1</td><td>Durchfluss zu gering</td><td>Pumpe defekt, Filter verstopft, Ventil geschlossen</td><td>Strömungswächter prüfen, Filter reinigen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn" onclick="goSec(5)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goSec(7)">Weiter: Wettbewerb →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 7 ══ -->
+<div class="section" id="sec7">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:88%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">⚔️</span>Wettbewerb – technischer Tiefen-Vergleich</div>
+
+    <h3>Technischer Direktvergleich der Hauptwettbewerber</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Kriterium</th><th>Realm TRUTH</th><th>Viessmann Vitocal 250-A</th><th>Vaillant aroTHERM plus</th><th>Lambda EU13L</th><th>LG Therma V</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Kältemittel</strong></td><td><span class="badge bg">R290 (GWP 3)</span></td><td><span class="badge ba">R290 (ab 2025)</span></td><td><span class="badge ba">R290 (ab 2025)</span></td><td><span class="badge bg">R290</span></td><td><span class="badge br">R32 (GWP 675)</span></td></tr>
+          <tr><td><strong>SCOP A7/W35 (aktuell)</strong></td><td>4,44–4,57</td><td>5,0</td><td>5,1</td><td>5,0</td><td>4,5</td></tr>
+          <tr><td><strong>SCOP Jan-Launch 2026</strong></td><td><strong>7,0</strong></td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+          <tr><td><strong>Max. Vorlauftemperatur</strong></td><td><span class="badge bg">75 °C</span></td><td>65 °C</td><td>75 °C</td><td>70 °C</td><td>65 °C</td></tr>
+          <tr><td><strong>Betrieb bis Außentemp.</strong></td><td>–30 °C</td><td>–25 °C</td><td>–20 °C</td><td>–25 °C</td><td>–20 °C</td></tr>
+          <tr><td><strong>Kompressor</strong></td><td>DC-Inverter Dual-Rotor</td><td>DC-Inverter Scroll</td><td>DC-Inverter Scroll</td><td>DC-Inverter Scroll</td><td>DC-Inverter Twin-Rotary</td></tr>
+          <tr><td><strong>Wärmetauscher</strong></td><td>Alfa Laval / SWEP</td><td>Viessmann eigen</td><td>Vaillant eigen</td><td>Alfa Laval</td><td>LG eigen</td></tr>
+          <tr><td><strong>Max. Heizleistung</strong></td><td>22,5 kW (06er)</td><td>13 kW</td><td>12 kW</td><td>13 kW</td><td>16 kW</td></tr>
+          <tr><td><strong>BAFA-gelistet DE</strong></td><td><span class="badge bg">Ja</span></td><td><span class="badge go">Ja</span></td><td><span class="badge go">Ja</span></td><td><span class="badge go">Ja</span></td><td><span class="badge go">Ja</span></td></tr>
+          <tr><td><strong>Preis (ca. € netto)</strong></td><td>3.500–5.500 €</td><td>7.000–10.000 €</td><td>6.500–9.000 €</td><td>8.000–12.000 €</td><td>4.500–6.500 €</td></tr>
+          <tr><td><strong>Gebietsschutz für Installateur</strong></td><td><span class="badge bg">Ja – REALM HEROES</span></td><td><span class="badge br">Nein</span></td><td><span class="badge br">Nein</span></td><td><span class="badge br">Nein</span></td><td><span class="badge br">Nein</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Die wichtigsten Einwände und deine technischen Antworten</h3>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="accToggle(this)">
+        <span>❓ „Viessmann und Vaillant haben auch R290 – warum Realm?"</span>
+        <span class="acc-ico">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Korrekte Antwort:</strong> Ja, Viessmann und Vaillant bieten ab 2025 R290-Modelle an – aber sie stehen am Anfang ihrer R290-Kurve. Realm hat <strong>5+ Jahre R290-Erfahrung</strong> mit über 50.000 installierten Einheiten weltweit. Das zeigt sich in der Zuverlässigkeit.</p>
+        <p>Dazu: Viessmann Vitocal 250-A R290: max. 13 kW, max. 65°C Vorlauf, kein Economizer. Realm TRUTH: 22,5 kW, 75°C Vorlauf, Economizer, SCOP 4,57 vs. 5,0 bei Viessmann (aber Realm ist günstiger). Beim Jan-Launch SCOP 7,0 hat Realm keine Konkurrenz.</p>
+        <ul>
+          <li>Realm ist <strong>deutlich günstiger</strong> bei gleichwertiger oder besserer Technik</li>
+          <li>Realm bietet <strong>Gebietsschutz und Leads</strong> – Viessmann nicht</li>
+          <li>Iron Stock in Nürnberg vs. Viessmann: 2–4 Wochen Lieferzeit bei Ersatzteilen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="accToggle(this)">
+        <span>❓ „Lambda hat einen höheren SCOP als Realm – stimmt das?"</span>
+        <span class="acc-ico">▼</span>
+      </div>
+      <div class="acc-body">
+        <p><strong>Korrekte Antwort:</strong> Lambda EU13L zeigt in Tests SCOP ~5,0 bei A7/W35. Das ist höher als Realms aktuelle TRUTH-Modelle (4,44–4,57). Das ist der Grund, warum Lambda als technologische Referenz gilt.</p>
+        <p>Aber:</p>
+        <ul>
+          <li>Lambda ist ein deutsches Start-up mit begrenzter Produktionskapazität – <strong>6–12 Monate Lieferzeit</strong></li>
+          <li>Lambda hat <strong>kein Partner-Netzwerk</strong>, keinen Gebietsschutz, kein Iron Stock</li>
+          <li>Lambda kostet 8.000–12.000 € – Realm ist 40% günstiger bei 89% des SCOPs</li>
+          <li>Realm Jan-Launch 2026: SCOP 7,0 – dann hat Lambda keinen Effizienz-Vorteil mehr</li>
+        </ul>
+        <p><strong>Die Antwort im Gespräch:</strong> „Lambda ist gut. Aber kannst du Lambda in 3 Wochen bekommen? Hat Lambda einen Kunden-Leads-Kanal für dich? Zahlt Lambda die Schulung? Realm schon."</p>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="accToggle(this)">
+        <span>❓ „Warum sollte ich nicht einfach bei LG oder Hisense bleiben?"</span>
+        <span class="acc-ico">▼</span>
+      </div>
+      <div class="acc-body">
+        <p>LG und Hisense sind große Marken mit breitem Vertrieb. Die technischen Schwächen:</p>
+        <ul>
+          <li><strong>R32 (GWP 675)</strong> – unter EU-F-Gas-Regulierung: steigende Preise, Verbot ab 2027–2032</li>
+          <li>Max. 65°C Vorlauftemperatur – kein Altbau-tauglich ohne Sanierung</li>
+          <li>SCOP ~4,4 vs. Realm 4,57 (aktuell) und 7,0 (Jan-Launch)</li>
+          <li>Keine Marks-Komponenten: LG verbaut Eigenentwicklungen ohne externe Validierung</li>
+          <li>Ersatzteilversorgung: 4–8 Wochen aus Fernost – kein lokales Lager</li>
+          <li>Kein Gebietsschutz, kein Leads-System, kein Partner-Programm</li>
+        </ul>
+        <p><strong>Kurzversion:</strong> LG und Hisense sind Produkte. Realm ist eine Partnerschaft.</p>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-hd" onclick="accToggle(this)">
+        <span>❓ „Technisch: Was macht den Unterschied beim SCOP 7,0 gegenüber allen anderen?"</span>
+        <span class="acc-ico">▼</span>
+      </div>
+      <div class="acc-body">
+        <p>Der Sprung von SCOP 4,5 auf 7,0 ist kein incrementelles Update. Folgende Technologien arbeiten zusammen:</p>
+        <ul>
+          <li><strong>Zweistufige Verdichtung (Two-Stage Compression):</strong> Zwei Verdichtungsstufen mit Zwischenkühlung. Reduziert Verdichtungsarbeit um 12–18%.</li>
+          <li><strong>Flash-Tank Economizer:</strong> Verbesserte Version des Economizer-Kreislaufs mit größerem Flash-Volumen und optimiertem Einspritzdruck</li>
+          <li><strong>Neue Plattenwärmetauscher-Generation:</strong> Herringbone-Profil mit 23% mehr Übertragungsfläche bei gleicher Größe</li>
+          <li><strong>Mikroprozessor-COP-Optimierung:</strong> Die Steuerung lernt das Gebäude innerhalb von 14 Tagen und optimiert Kompressordrehzahl und EEV-Öffnung im laufenden Betrieb</li>
+          <li><strong>Reduzierter Kältemittelkreis-Druckabfall:</strong> Größere Querschnitte in allen Kältemittelleitungen senken Reibungsverluste</li>
+        </ul>
+        <p>Das entspricht 95% des Carnot-Limits – das war bis vor kurzem nur in Labors möglich.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn" onclick="goSec(6)">← Zurück</button>
+    <button class="btn btn-primary" onclick="goSec(8)">Weiter: Profi-Quiz →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 8 ══ -->
+<div class="section" id="sec8">
+  <div class="sect-progress"><div class="sect-progress-fill" style="width:100%"></div></div>
+
+  <div class="card">
+    <div class="card-title"><span class="ico">🏆</span>Profi-Quiz – Kannst du mit einem Installateur mithalten?</div>
+    <p>20 anspruchsvolle Fragen – nur lösbar wenn du die Schulung wirklich verstanden hast. Die Antworten stecken tief im Schulungsmaterial. Bestehen = 16 von 20.</p>
+  </div>
+
+  <div class="quiz-box">
+    <h3>🔧 Technische Tiefenschulung – Abschlussprüfung</h3>
+    <div class="qsub">20 Fragen · Professionelles Niveau · Bestehen ab 16/20</div>
+
+    <div class="name-row">
+      <label for="qename">👤 Dein Name:</label>
+      <input type="text" id="qename" placeholder="Vor- und Nachname eingeben …" autocomplete="name" />
+    </div>
+
+    <div class="qitem" id="qq1">
+      <div class="qt">1. Was passiert physikalisch, wenn die Überhitzung am Verdampferausgang unter 3 K fällt?</div>
+      <button class="qopt" onclick="qpick(this,1,'a')"><span class="qdot"></span>Der SCOP steigt, weil mehr Kältemittel zirkuliert</button>
+      <button class="qopt" onclick="qpick(this,1,'b')"><span class="qdot"></span>Flüssiges Kältemittel gelangt in den Kompressor und zerstört ihn durch Flüssigkeitsschlag</button>
+      <button class="qopt" onclick="qpick(this,1,'c')"><span class="qdot"></span>Der Hochdruckpressostat löst sofort aus</button>
+      <div class="qfb ok" id="qfb1ok">✓ Korrekt! Flüssigkeitsschlag (Liquid Slugging) ist eine der häufigsten Kompressor-Zerstörungsursachen. Das DANFOSS ETS-Ventil (EEV) regelt die Überhitzung konstant auf 5–8 K um das zu verhindern. Merke: Überhitzung = Sicherheitspuffer zwischen Flüssigkeit und Kompressor.</div>
+      <div class="qfb err" id="qfb1err">✗ Zu niedrige Überhitzung = flüssiges Kältemittel am Kompressoreinlass = Flüssigkeitsschlag. Das zerstört Ventile und Lager sofort. Das DANFOSS ETS-Ventil regelt die Überhitzung aktiv auf 5–8 K.</div>
+    </div>
+
+    <div class="qitem" id="qq2">
+      <div class="qt">2. Der COP-Carnot bei –7°C Außen und 35°C Vorlauf berechnet sich zu 7,33. Was bedeutet das für den Realm Januar-Launch mit SCOP 7,0?</div>
+      <button class="qopt" onclick="qpick(this,2,'a')"><span class="qdot"></span>SCOP 7,0 überschreitet das Carnot-Limit – das ist physikalisch unmöglich</button>
+      <button class="qopt" onclick="qpick(this,2,'b')"><span class="qdot"></span>SCOP 7,0 entspricht ~95% des Carnot-Limits – physikalisch möglich und messtechnisch nachgewiesen</button>
+      <button class="qopt" onclick="qpick(this,2,'c')"><span class="qdot"></span>Das Carnot-Limit ist irrelevant für reale Wärmepumpen</button>
+      <div class="qfb ok" id="qfb2ok">✓ Richtig! Das Carnot-Limit bei T_K=308K / T_V=266K = 7,33. Realm SCOP 7,0 / 7,33 = 95,5% des theoretischen Maximums. Das ist durch zweistufige Verdichtung, Economizer und neue Wärmetauscher-Generation möglich – und physikalisch vollkommen korrekt.</div>
+      <div class="qfb err" id="qfb2err">✗ Carnot bei –7°C/35°C = 7,33. SCOP 7,0 = 95% davon – physikalisch zulässig. Das Carnot-Limit ist eine Obergrenze, kein verbotener Bereich. Realm erreicht durch zweistufige Verdichtung und Economizer diesen Rekordwert.</div>
+    </div>
+
+    <div class="qitem" id="qq3">
+      <div class="qt">3. Warum muss bei Wärmepumpen mit Inverter-Kompressor zwingend ein FI-Schutzschalter Typ B (allstromsensitiv) verbaut werden?</div>
+      <button class="qopt" onclick="qpick(this,3,'a')"><span class="qdot"></span>Wegen der höheren Leistungsaufnahme gegenüber Haushaltsgeräten</button>
+      <button class="qopt" onclick="qpick(this,3,'b')"><span class="qdot"></span>Inverter-Frequenzumrichter erzeugen Gleichanteile in Fehlerströmen – Typ A erkennt nur Wechselfehlerströme und wäre blind</button>
+      <button class="qopt" onclick="qpick(this,3,'c')"><span class="qdot"></span>Typ B ist günstiger und deshalb Pflicht</button>
+      <div class="qfb ok" id="qfb3ok">✓ Korrekt! Nach VDE 0100-410 und EN 50178: Frequenzumrichter können glatte Gleichfehlerströme erzeugen. Typ A erkennt nur sinusförmige Wechselfehlerströme – bei Gleichfehlerströmen wird er blockiert (gesättigt) und versagt. Typ B erkennt alle Fehlerstrombauformen. Pflichtvorschrift bei allen WP mit DC-Inverter.</div>
+      <div class="qfb err" id="qfb3err">✗ DC-Inverter-Frequenzumrichter erzeugen Gleichanteile in Fehlerströmen. Typ-A-FI erkennt diese nicht und versagt im Fehlerfall. Typ B (allstromsensitiv) erkennt alle Fehlerstrombauformen. Pflichtvorschrift nach VDE 0100-410.</div>
+    </div>
+
+    <div class="qitem" id="qq4">
+      <div class="qt">4. Die Heizlastberechnung nach EN 12831 ergibt für ein 180 m² Altbau-Einfamilienhaus 120 W/m². Welches Realm TRUTH-Modell ist korrekt dimensioniert?</div>
+      <button class="qopt" onclick="qpick(this,4,'a')"><span class="qdot"></span>RMAW-03ZR1-V (max. 12 kW) – reicht knapp aus</button>
+      <button class="qopt" onclick="qpick(this,4,'b')"><span class="qdot"></span>RMAW-05ZR1-V (max. 22,5 kW) – deckt 21,6 kW Heizlast sicher ab</button>
+      <button class="qopt" onclick="qpick(this,4,'c')"><span class="qdot"></span>RMAW-04ZR1-V (max. 14 kW) – ausreichend mit Reserve</button>
+      <div class="qfb ok" id="qfb4ok">✓ Richtig! Heizlast = 180 m² × 120 W/m² = 21.600 W = 21,6 kW. Der RMAW-05ZR1-V leistet bis 22,5 kW – das passt exakt. Das 04-Modell (14 kW) wäre unterdimensioniert. Das 03-Modell (12 kW) deutlich zu klein. Merke: Dimensionierung immer nach Maximalleistung bei Normaußentemperatur (–12°C), nicht nach Nennleistung.</div>
+      <div class="qfb err" id="qfb4err">✗ 180 m² × 120 W/m² = 21.600 W = 21,6 kW Heizlast. Nur der RMAW-05ZR1-V (max. 22,5 kW) deckt das ab. Das 04-Modell (14 kW) wäre massiv unterdimensioniert und würde bei –12°C mit elektrischem Notbetrieb laufen.</div>
+    </div>
+
+    <div class="qitem" id="qq5">
+      <div class="qt">5. Was ist „Takten" einer Wärmepumpe – und welcher Mechanismus verhindert es bei Realm TRUTH?</div>
+      <button class="qopt" onclick="qpick(this,5,'a')"><span class="qdot"></span>Das Geräusch beim Anlaufen – verhindert durch Schalldämmung</button>
+      <button class="qopt" onclick="qpick(this,5,'b')"><span class="qdot"></span>Häufiges Ein/Aus des Kompressors mit 4–6× Anlaufstrom – verhindert durch den DC-Inverter, der moduliert statt schaltet</button>
+      <button class="qopt" onclick="qpick(this,5,'c')"><span class="qdot"></span>Die Abtauzyklen bei Frost – verhindert durch adaptive Steuerung</button>
+      <div class="qfb ok" id="qfb5ok">✓ Genau! Mehr als 3–4 Starts/Stunde verkürzen die Kompressorlebensdauer um Faktor 3–5 durch Anlaufströme (4–6× Nennstrom) und mechanische Belastung. Der DC-Inverter-Zwillingsrotationskompressor von Realm läuft bei 10–120 Hz stufenlos – er taktet nicht, er moduliert. Lebensdauer: 80.000+ Betriebsstunden.</div>
+      <div class="qfb err" id="qfb5err">✗ Takten = häufiges Ein/Aus. Beim Anlauf zieht der Kompressor 4–6× Nennstrom. Mehr als 3–4 Starts/h zerstören ihn langfristig. Der Realm DC-Inverter moduliert die Drehzahl stufenlos (10–120 Hz) – kein Takten, 80.000+ h Lebensdauer.</div>
+    </div>
+
+    <div class="qitem" id="qq6">
+      <div class="qt">6. Warum kann Realm TRUTH eine Vorlauftemperatur von 75°C erreichen, während R32-Geräte typisch bei 65°C stoppen?</div>
+      <button class="qopt" onclick="qpick(this,6,'a')"><span class="qdot"></span>Weil Realm einen stärkeren Kompressor verbaut</button>
+      <button class="qopt" onclick="qpick(this,6,'b')"><span class="qdot"></span>R290 hat eine günstigere Dampfdruckkurve bei hohen Verflüssigungstemperaturen – bei 75°C VL liegt R290 noch bei ~25 bar, R32 überschreitet dabei Druckgrenzen</button>
+      <button class="qopt" onclick="qpick(this,6,'c')"><span class="qdot"></span>Wegen der geringeren Kältemittelfüllmenge</button>
+      <div class="qfb ok" id="qfb6ok">✓ Exakt! R32 erreicht bei 65°C Verflüssigungstemperatur bereits 40+ bar – nahe der Kompressorgrenze. R290 liegt bei 75°C noch bei ca. 22–25 bar – komfortabler Arbeitsbereich. Die günstigere Dampfdruckkurve von R290 bei hohen Temperaturen ermöglicht 75°C Vorlauf. Das ist entscheidend für Altbau-Tauglichkeit.</div>
+      <div class="qfb err" id="qfb6err">✗ Die Dampfdruckkurve entscheidet. R32 bei 65°C Verflüssigung: ~40+ bar – Kompressorgrenze. R290 bei 75°C: ~25 bar – noch akzeptabel. Deshalb schafft R290 höhere Vorlauftemperaturen als R32.</div>
+    </div>
+
+    <div class="qitem" id="qq7">
+      <div class="qt">7. Was ist der Economizer-Kreislauf – und was bewirkt er konkret bei –20°C Außentemperatur?</div>
+      <button class="qopt" onclick="qpick(this,7,'a')"><span class="qdot"></span>Ein Wärmerückgewinnungssystem für den Abgasbereich</button>
+      <button class="qopt" onclick="qpick(this,7,'b')"><span class="qdot"></span>Flash-Tank-Kreislauf: Kältemittel wird in einem Zwischenbehälter entspannt, das entstehende Gas direkt in die Mitteldruckstufe des Kompressors eingespritzt – erhöht Heizleistung bei tiefen Temperaturen um 15–25%</button>
+      <button class="qopt" onclick="qpick(this,7,'c')"><span class="qdot"></span>Ein Energie-Rückspeicher für PV-Überschüsse</button>
+      <div class="qfb ok" id="qfb7ok">✓ Richtig! Ohne Economizer bricht die Heizleistung unter –10°C stark ein, weil das Druckverhältnis für den Kompressor zu ungünstig wird. Der Flash-Tank injiziert kühles Mitteldruckgas in die Kompressor-Mittelstufe – das entlastet den Kompressor und erhält die Heizleistung bis –30°C. Das ist der technische Grund, warum Realm bis –30°C Betrieb garantiert.</div>
+      <div class="qfb err" id="qfb7err">✗ Der Economizer nutzt einen Flash-Tank: Kältemittel entspannt in einem Behälter, das entstehende Gas wird in die Mitteldruckstufe des Kompressors eingespritzt. Das erhöht Heizleistung bei –20 bis –30°C um 15–25% und ist der Grund für Realms –30°C-Betriebsgarantie.</div>
+    </div>
+
+    <div class="qitem" id="qq8">
+      <div class="qt">8. Ein Installateur klagt: „Die Wärmepumpe heizt einige Räume zu warm, andere zu kalt." Was ist die wahrscheinlichste Ursache und Lösung?</div>
+      <button class="qopt" onclick="qpick(this,8,'a')"><span class="qdot"></span>Die Wärmepumpe ist falsch dimensioniert – größeres Modell nötig</button>
+      <button class="qopt" onclick="qpick(this,8,'b')"><span class="qdot"></span>Fehlender hydraulischer Abgleich – das Heizwasser fließt den Weg des geringsten Widerstands, nahe Kreise werden überhitzt, entfernte unterversorgt</button>
+      <button class="qopt" onclick="qpick(this,8,'c')"><span class="qdot"></span>Die Heizkurve ist zu flach eingestellt</button>
+      <div class="qfb ok" id="qfb8ok">✓ Perfekt! Das ist das Lehrbuchbeispiel für fehlenden hydraulischen Abgleich. Ohne Abgleich muss die Vorlauftemperatur 5–10 K höher eingestellt werden – das kostet 12–25% SCOP. Nach Abgleich: gleichmäßige Wärmeverteilung, niedrigere Vorlauftemperatur, besserer SCOP. Seit 2020 bei BAFA-geförderten Maßnahmen Pflichtnachweis.</div>
+      <div class="qfb err" id="qfb8err">✗ Das ist fehlender hydraulischer Abgleich. Heizwasser fließt den Weg des geringsten Widerstands. Lösung: Heizkreisventile auf berechnete Durchflüsse einstellen. Ergebnis: gleichmäßige Versorgung, 5–10 K niedrigere Vorlauftemperatur, 12–25% mehr SCOP.</div>
+    </div>
+
+    <div class="qitem" id="qq9">
+      <div class="qt">9. Wie funktioniert die Heißgas-Abtauung (Reversierbetrieb) bei Realm TRUTH – und welche Komponente schaltet dafür um?</div>
+      <button class="qopt" onclick="qpick(this,9,'a')"><span class="qdot"></span>Ein elektrischer Heizstab taut den Lamellenwärmetauscher auf – das 4-Wege-Ventil bleibt in Heizposition</button>
+      <button class="qopt" onclick="qpick(this,9,'b')"><span class="qdot"></span>Das 4-Wege-Ventil kehrt die Kältemittelströmung um – heißes Hochdruckgas (80–90°C) strömt in den Außenwärmetauscher und taut Eis von innen in 3–8 Minuten auf</button>
+      <button class="qopt" onclick="qpick(this,9,'c')"><span class="qdot"></span>Der Ventilator dreht sich rückwärts und bläst warme Abluft über die Lamellen</button>
+      <div class="qfb ok" id="qfb9ok">✓ Genau! Das 4-Wege-Ventil (Reversierventil) schaltet kurzzeitig in den Kühlmodus. Das heiße Hochdruckgas strömt nun in den Außenwärmetauscher und schmilzt das Eis von innen. Dauer: 3–8 Minuten. Während dieser Zeit liefert der Pufferspeicher die Wärme. Kein elektrischer Heizstab nötig – effizienter und schneller als alle Alternativen.</div>
+      <div class="qfb err" id="qfb9err">✗ Das 4-Wege-Ventil kehrt den Kältemittelfluss um. Hochdruckgas (80–90°C) fließt in den Außenwärmetauscher = Abtauung von innen in 3–8 Min. Das 4-Wege-Ventil ist die Schlüsselkomponente – es ermöglicht auch den reversiblen Kühlbetrieb im Sommer.</div>
+    </div>
+
+    <div class="qitem" id="qq10">
+      <div class="qt">10. Ein Kältemeister fragt: „Welchen Niederdruck misst du bei R290, wenn der Verdampfer bei –10°C arbeitet?" Die korrekte Antwort:</div>
+      <button class="qopt" onclick="qpick(this,10,'a')"><span class="qdot"></span>Ca. 0,3–0,8 bar – wie bei R744 (CO₂)</button>
+      <button class="qopt" onclick="qpick(this,10,'b')"><span class="qdot"></span>Ca. 4,7 bar – R290 hat bei –10°C Siedetemperatur einen Dampfdruck von ~4,7 bar</button>
+      <button class="qopt" onclick="qpick(this,10,'c')"><span class="qdot"></span>Ca. 12–15 bar wie bei R32</button>
+      <div class="qfb ok" id="qfb10ok">✓ Korrekt! R290 (Siedepunkt –42°C bei 1 bar) hat bei –10°C einen Dampfdruck von ~4,7 bar. Das ist ein großer Sicherheitsvorteil: kein Vakuumbetrieb (kein Lufteintrag bei Leckagen), kein überhöhter Druck. R32 liegt bei –10°C bei ca. 7–8 bar, R744 (CO₂) bei über 30 bar. R290 ist im Niederdruck sehr handhabungsfreundlich.</div>
+      <div class="qfb err" id="qfb10err">✗ R290 siedet bei –42°C unter normaldruck. Bei –10°C Verdampfungstemperatur: ~4,7 bar. Vorteil: kein Vakuum (kein Lufteintrag), handhabungsfreundlich. R32 liegt bei –10°C bei ~8 bar, R744 (CO₂) bei >30 bar. Diesen Wert muss ein Profi kennen.</div>
+    </div>
+
+    <div class="qitem" id="qq11">
+      <div class="qt">11. Warum muss bei R290-Arbeiten (Kältemittel ablassen, befüllen, Lecksuche) zwingend ATEX/EX-geschütztes Werkzeug verwendet werden?</div>
+      <button class="qopt" onclick="qpick(this,11,'a')"><span class="qdot"></span>Wegen der Hochdruckgefahr – EX-Geräte sind druckfester</button>
+      <button class="qopt" onclick="qpick(this,11,'b')"><span class="qdot"></span>R290 ist Sicherheitsklasse A3 (leicht brennbar) – jede Zündquelle (Funken, heiße Oberflächen) bei ausströmendem R290 kann zur Entzündung führen. UEG: 2,1 Vol%</button>
+      <button class="qopt" onclick="qpick(this,11,'c')"><span class="qdot"></span>EU-Vorschrift für alle Kältemittel ab 2025</button>
+      <div class="qfb ok" id="qfb11ok">✓ Richtig! R290 Sicherheitsklasse A3 = leicht brennbar. Untere Explosionsgrenze (UEG) 2,1 Vol%, obere 9,5 Vol%. Jede Funkenbildung durch nicht-EX-geschützte Werkzeuge (z.B. normale Manometer, Bohrmaschinen, Lecksucher mit Pump) kann beim Ausströmen zur Entzündung führen. ATEX-Zertifikat auf dem Werkzeug ist Pflicht. TRBS 2152 regelt das genau.</div>
+      <div class="qfb err" id="qfb11err">✗ R290 = Klasse A3, UEG 2,1 Vol%. Ausströmendes R290 + Funken = Brandrisiko. Deshalb ATEX-EX-Schutz auf allen Werkzeugen Pflicht (TRBS 2152). Das betrifft Manometer, Lecksucher, elektrische Geräte – alles was Funken erzeugen könnte.</div>
+    </div>
+
+    <div class="qitem" id="qq12">
+      <div class="qt">12. Ein Installateur fragt zur Spreizung: „Warum ist eine Spreizung von 10 K besser als 3 K bei einer Wärmepumpe?" Was erklärst du?</div>
+      <button class="qopt" onclick="qpick(this,12,'a')"><span class="qdot"></span>Eine größere Spreizung bedeutet mehr Wärme – deshalb ist 10 K immer besser</button>
+      <button class="qopt" onclick="qpick(this,12,'b')"><span class="qdot"></span>Größere Spreizung = höherer Volumenstrom nötig = mehr Pumpenenergie. Optimale Spreizung 5–10 K balanciert Wärmeübertrag und Pumpenleistung</button>
+      <button class="qopt" onclick="qpick(this,12,'c')"><span class="qdot"></span>Spreizung von 10 K bedeutet die Vorlauftemperatur ist 10 K zu hoch – das sollte gesenkt werden</button>
+      <div class="qfb ok" id="qfb12ok">✓ Richtig! Die Spreizung (VL–RL) bestimmt den nötigen Volumenstrom: Q [kW] = m [kg/s] × c_p × ΔT. Bei 5 kW Heizleistung und 5 K Spreizung: ~860 l/h Volumenstrom nötig. Bei 10 K Spreizung: nur 430 l/h – die Pumpe arbeitet effizienter. Zu kleine Spreizung (< 3 K) deutet auf zu hohen Volumenstrom oder Kurzschlussströmung hin – hydraulischer Abgleich prüfen.</div>
+      <div class="qfb err" id="qfb12err">✗ Die Spreizung bestimmt den Volumenstrom: Q = m × c_p × ΔT. Größere Spreizung = kleinerer Volumenstrom = weniger Pumpenenergie. Optimum: 5–10 K. Zu kleine Spreizung (< 3 K) zeigt Kurzschlussströmung oder falsch eingestellten Abgleich.</div>
+    </div>
+
+    <div class="qitem" id="qq13">
+      <div class="qt">13. Was ist der Unterschied zwischen COP und SCOP – und welcher Wert ist für den Vergleich zweier Wärmepumpen im Alltag aussagekräftiger?</div>
+      <button class="qopt" onclick="qpick(this,13,'a')"><span class="qdot"></span>COP = Jahreswert, SCOP = Momentanwert bei einer Außentemperatur – COP ist aussagekräftiger</button>
+      <button class="qopt" onclick="qpick(this,13,'b')"><span class="qdot"></span>COP = Momentanwert bei definierten Bedingungen (z.B. A7/W35), SCOP = gewichteter Jahreswert über alle Außentemperaturen – SCOP ist für den Praxisvergleich aussagekräftiger</button>
+      <button class="qopt" onclick="qpick(this,13,'c')"><span class="qdot"></span>Beide sind identisch – nur unterschiedliche Bezeichnungen</button>
+      <div class="qfb ok" id="qfb13ok">✓ Perfekt! COP ist wie der Momentanverbrauch eines Autos – nur bei einer Bedingung gemessen. SCOP ist wie der WLTP-Jahresverbrauch – gewichtet nach Häufigkeit aller auftretenden Außentemperaturen (Norm EN 14825). Ein COP von 5,0 bei +7°C bedeutet nicht, dass die Anlage das ganzjährig schafft. Der SCOP zeigt was die Anlage wirklich kostet.</div>
+      <div class="qfb err" id="qfb13err">✗ COP = Momentanwert bei einer Testbedingung (z.B. A7/W35). SCOP = gewichteter Jahreswert nach EN 14825 – berücksichtigt alle Außentemperaturen gewichtet nach ihrer Häufigkeit. Für Jahresstromkosten-Vergleiche zählt nur der SCOP.</div>
+    </div>
+
+    <div class="qitem" id="qq14">
+      <div class="qt">14. Ein Installateur fragt: „Wozu brauche ich den Pufferspeicher – meine anderen Wärmepumpen laufen ohne?" Wann ist er bei Realm TRUTH wirklich nötig?</div>
+      <button class="qopt" onclick="qpick(this,14,'a')"><span class="qdot"></span>Immer – ohne Pufferspeicher funktioniert keine Wärmepumpe</button>
+      <button class="qopt" onclick="qpick(this,14,'b')"><span class="qdot"></span>Nicht zwingend bei Inverter-WP mit großem Modulationsbereich, aber empfohlen bei EVU-Sperrzeiten, sehr kleiner Heizlast (&lt; 5 kW), Warmwasser-Kombination und PV-Einbindung</button>
+      <button class="qopt" onclick="qpick(this,14,'c')"><span class="qdot"></span>Nur bei On/Off-Wärmepumpen ohne Inverter nötig</button>
+      <div class="qfb ok" id="qfb14ok">✓ Richtig! Inverter-WP wie Realm TRUTH modulieren herunter und brauchen keinen Pufferspeicher zur Taktvermeidung. Empfohlen bei: EVU-Sperrzeiten (Wärme vorheizen), sehr kleiner Heizlast unter 5 kW (Takten trotz Inverter), Kombination mit Warmwasserbereitung und PV-Einbindung (thermischer Energiepuffer für Solarüberschuss).</div>
+      <div class="qfb err" id="qfb14err">✗ Inverter-WP brauchen keinen Puffer zur Taktvermeidung – sie modulieren. Aber: Bei EVU-Sperrzeiten, Heizlasten unter 5 kW, Warmwasserkombination und PV-Überschuss-Nutzung macht ein Pufferspeicher Sinn als thermischer Speicher.</div>
+    </div>
+
+    <div class="qitem" id="qq15">
+      <div class="qt">15. Warum ist Legionellenschutz bei Wärmepumpen ein kritisches Thema – und wie löst Realm TRUTH das besser als Wettbewerber?</div>
+      <button class="qopt" onclick="qpick(this,15,'a')"><span class="qdot"></span>Legionellen sind keine Gefahr bei modernen Anlagen</button>
+      <button class="qopt" onclick="qpick(this,15,'b')"><span class="qdot"></span>Legionellen vermehren sich bei 25–45°C stark – WP mit max. 55°C brauchen einen wöchentlichen Elektro-Boost auf 70°C. Realm TRUTH heizt direkt auf 75°C per Wärmepumpe – kein Elektroheizstab nötig, gesetzeskonform und effizienter</button>
+      <button class="qopt" onclick="qpick(this,15,'c')"><span class="qdot"></span>Legionellen-Boost ist bei Wärmepumpen verboten</button>
+      <div class="qfb ok" id="qfb15ok">✓ Exzellent! DVGW W551: Warmwassertemperatur mindestens 55°C im Netz, 60°C am Speicher. Legionellen sterben bei > 60°C ab. WP mit max. 55–65°C Vorlauf: wöchentlicher Elektro-Boost auf 70°C nötig (COP 1,0). Realm TRUTH: 75°C Vorlauf direkt per WP – Legionellentemperatur erreicht ohne Elektroheizstab. Effizienter und gesetzeskonform nach DVGW W551.</div>
+      <div class="qfb err" id="qfb15err">✗ Legionellen: Wachstum bei 25–45°C, Tod bei > 60°C. DVGW W551 fordert Legionellen-Boost. WP mit max. 55°C: wöchentlicher Elektro-Boost nötig (COP 1,0). Realm TRUTH mit 75°C: Legionellentemperatur direkt per Wärmepumpe, kein Heizstab – das ist der Effizienz-Vorteil.</div>
+    </div>
+
+    <div class="qitem" id="qq16">
+      <div class="qt">16. Was bedeutet SG-Ready Zustand 1 (beide Kontakte offen = 0/0) für eine Wärmepumpe?</div>
+      <button class="qopt" onclick="qpick(this,16,'a')"><span class="qdot"></span>PV-Überschuss verfügbar – Wärmepumpe soll mehr heizen</button>
+      <button class="qopt" onclick="qpick(this,16,'b')"><span class="qdot"></span>EVU-Sperre aktiv – die Wärmepumpe darf nicht betrieben werden (Hochlastzeitraum im Stromnetz)</button>
+      <button class="qopt" onclick="qpick(this,16,'c')"><span class="qdot"></span>Normalbetrieb nach Heizkurve</button>
+      <div class="qfb ok" id="qfb16ok">✓ Richtig! SG-Ready Zustand 1 (0/0) = EVU-Sperre. Der Netzbetreiber kann die Wärmepumpe für max. 2 Stunden sperren (Hochlastzeitraum). Im Gegenzug gibt es vergünstigte Strom-Tarife (Wärmepumpenstrom). Zustand 3 (0/1) = Normalbetrieb. Zustand 4 (1/1) = PV-Überschuss/erhöhter Betrieb. Das ist die vollständige SG-Ready-Matrix die man kennen muss.</div>
+      <div class="qfb err" id="qfb16err">✗ SG-Ready 0/0 = EVU-Sperre (Hochlastzeitraum, max. 2h Abschaltung). 0/1 = Normalbetrieb. 1/0 = Energiesparbetrieb. 1/1 = Erhöhter Betrieb/PV-Überschuss. Diese 4 Zustände muss jeder kennen der WP installiert.</div>
+    </div>
+
+    <div class="qitem" id="qq17">
+      <div class="qt">17. Was ist der Unterschied zwischen einer monovalenten und bivalent-parallelen Anlage – und bei welcher Außentemperatur liegt typisch der Bivalenzpunkt?</div>
+      <button class="qopt" onclick="qpick(this,17,'a')"><span class="qdot"></span>Monovalent = einphasig / bivalent = dreiphasig – der Bivalenzpunkt ist die maximale Außentemperatur</button>
+      <button class="qopt" onclick="qpick(this,17,'b')"><span class="qdot"></span>Monovalent = WP allein 100% Wärmebedarf. Bivalent-parallel = ab Bivalenzpunkt (typisch –5 bis 0°C) schalten WP + Gaskessel gemeinsam. Realm TRUTH: monovalent bis –30°C möglich</button>
+      <button class="qopt" onclick="qpick(this,17,'c')"><span class="qdot"></span>Monovalent = nur Heizen, bivalent = Heizen + Kühlen</button>
+      <div class="qfb ok" id="qfb17ok">✓ Korrekt! Monovalent: WP deckt 100% ab – braucht ausreichend große WP. Bivalent-parallel: Ab dem Bivalenzpunkt (z.B. –5°C) heizen WP und Gaskessel gemeinsam. Bivalent-alternativ: Ab Bivalenzpunkt übernimmt der Gaskessel alleine. Realm TRUTH kann monovalent bis –30°C – das eliminiert den zweiten Wärmeerzeuger und dessen Unterhaltskosten.</div>
+      <div class="qfb err" id="qfb17err">✗ Monovalent: WP allein. Bivalent-parallel: WP + zweiter Wärmeerzeuger gemeinsam ab Bivalenzpunkt (typisch –5 bis 0°C). Bivalent-alternativ: einer übernimmt ab Bivalenzpunkt allein. Realm TRUTH = monovalent bis –30°C möglich.</div>
+    </div>
+
+    <div class="qitem" id="qq18">
+      <div class="qt">18. Der Modbus RTU-Anschluss (RS485) der Realm TRUTH wird von einem Haustechnik-Planer für die Gebäudeautomation benötigt. Was kannst du ihm sagen?</div>
+      <button class="qopt" onclick="qpick(this,18,'a')"><span class="qdot"></span>Realm TRUTH hat keinen Modbus-Anschluss – nur WLAN</button>
+      <button class="qopt" onclick="qpick(this,18,'b')"><span class="qdot"></span>Realm TRUTH unterstützt Modbus RTU (RS485) und Modbus TCP (Ethernet) – volle BMS-Integration in KNX/BACnet-Gateways möglich, alle Betriebsparameter auslesbar und Sollwerte schreibbar</button>
+      <button class="qopt" onclick="qpick(this,18,'c')"><span class="qdot"></span>Modbus ist nur für Industriegewerbe verfügbar, nicht für Wohngebäude</button>
+      <div class="qfb ok" id="qfb18ok">✓ Perfekt! Realm TRUTH bietet: Modbus RTU (RS485), Modbus TCP (Ethernet), 0-10V-Eingang, potenzialfreie Kontakte (EVU-Sperre, SG-Ready) und optionales WLAN. Das ermöglicht vollständige BMS-Integration. Alle Betriebsdaten (Temperaturen, Drücke, COP-Momentanwert, Energiezähler) sind auslesbar – und Sollwerte (Vorlauftemperatur, Betriebsmodus) von außen schreibbar.</div>
+      <div class="qfb err" id="qfb18err">✗ Realm TRUTH: Modbus RTU (RS485) + Modbus TCP (Ethernet) + 0-10V + potenzialfreie Kontakte + opt. WLAN. Vollständige BMS-Integration möglich. Alle Parameter auslesbar, Sollwerte schreibbar. Das ist das vollständige Kommunikationspaket für moderne Gebäudeautomation.</div>
+    </div>
+
+    <div class="qitem" id="qq19">
+      <div class="qt">19. Warum erreicht der Realm Januar-Launch mit SCOP 7,0 eine so viel höhere Effizienz als alle aktuellen Wettbewerber? Welche zwei Technologien sind entscheidend?</div>
+      <button class="qopt" onclick="qpick(this,19,'a')"><span class="qdot"></span>Größerer Kompressor und günstigerer Stromtarif</button>
+      <button class="qopt" onclick="qpick(this,19,'b')"><span class="qdot"></span>Zweistufige Verdichtung (Two-Stage Compression) mit Zwischenkühlung und neue Herringbone-Plattenwärmetauscher-Generation mit 23% mehr Übertragungsfläche – kombiniert mit Economizer und lernender COP-Optimierung</button>
+      <button class="qopt" onclick="qpick(this,19,'c')"><span class="qdot"></span>Ausschließlich durch die höhere Kältemittelfüllmenge</button>
+      <div class="qfb ok" id="qfb19ok">✓ Exzellent! Der SCOP-7-Sprung kommt aus dem Zusammenspiel: 1) Zweistufige Verdichtung reduziert Verdichtungsarbeit um 12–18%. 2) Neue Herringbone-Wärmetauscher mit 23% mehr Fläche verbessern Wärmeübergang massiv. Dazu: optimierter Flash-Tank-Economizer, reduzierter Druckabfall in Kältemittelleitungen und lernende Steuerung, die das Gebäude innerhalb 14 Tagen optimiert. Das entspricht 95% des Carnot-Limits.</div>
+      <div class="qfb err" id="qfb19err">✗ SCOP 7,0 durch: Zweistufige Verdichtung (–12–18% Verdichtungsarbeit) + neue Herringbone-Wärmetauscher (+23% Übertragungsfläche) + optimierter Economizer + lernende Steuerung + geringerer Kältemittel-Druckabfall. Zusammen = 95% des Carnot-Limits.</div>
+    </div>
+
+    <div class="qitem" id="qq20">
+      <div class="qt">20. Ein Installateur hat einen Kunden mit 500 m² Bürogebäude: kein Rohrsystem, nur bestehende Multi-Split-Klimaanlage (10 Innengeräte). Heizlast 50 kW. Was ist der vollständige Lösungsvorschlag mit Realm?</div>
+      <button class="qopt" onclick="qpick(this,20,'a')"><span class="qdot"></span>Nicht umsetzbar – ein neues Rohrsystem ist immer nötig</button>
+      <button class="qopt" onclick="qpick(this,20,'b')"><span class="qdot"></span>Realm TRUTH kann die bestehenden Innengeräte (Fan Coils) als Wärme-/Kälteabgabe nutzen. 50 kW Heizlast: 3× RMAW-05 (je 22,5 kW) in Kaskade. Heizen im Winter, Kühlen im Sommer – kein neues Rohrsystem, eine Investition</button>
+      <button class="qopt" onclick="qpick(this,20,'c')"><span class="qdot"></span>Nur mit Realm-proprietären Innengeräten möglich – bestehende Klimaanlage muss getauscht werden</button>
+      <div class="qfb ok" id="qfb20ok">✓ Perfekt! Das ist Realms größter Markt-Öffner. Fan Coils / Split-Innengeräte dienen als Wärmeabgabe – kein Wasserheizkreis nötig. 50 kW Heizlast: 3× RMAW-05 in hydraulischer Kaskade (3× 22,5 kW = 67,5 kW Peak, modulierend ab 7,5 kW). Vorhandene 10 Innengeräte bleiben komplett erhalten. Eine Außeneinheit je WP. Heizen Winter / Kühlen Sommer. Das erschließt Gewerbe, Büros, Hallen, Hotels – ohne teure Umbaumaßnahmen. Das ist kein Nischen-Feature, das ist ein eigener Markt.</div>
+      <div class="qfb err" id="qfb20err">✗ Realm TRUTH + bestehende Fan Coils = vollständige Heiz- und Kühllösung ohne Rohrsystem. 50 kW → 3× RMAW-05 in Kaskade. Bestehende Innengeräte bleiben. Heizen Winter, Kühlen Sommer. Das ist der Gewerbe-Markt den Realm erschließt – ohne Umbau.</div>
+    </div>
+
+    <div class="quiz-score" id="qscore">
+      <div class="qs-val" id="qsval">0/20</div>
+      <div class="qs-lbl" id="qslbl">Beantwortet</div>
+      <div id="qscomment" style="font-size:14px;margin-top:.5rem;font-weight:600;margin-bottom:1rem"></div>
+      <div id="qsmissedbox" style="display:none">
+        <div class="missed-wrap">
+          <div class="missed-title">Noch einmal anschauen:</div>
+          <div id="qsmissedlist"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" id="qmailbtn" onclick="sendQuizMail()" disabled>✉ Ergebnis an Chef senden</button>
+        <button class="btn" onclick="resetQuiz()">↺ Quiz wiederholen</button>
+      </div>
+      <div class="mail-note" id="qmailnote"></div>
+    </div>
+  </div>
+
+
+  <div class="card" style="background:linear-gradient(135deg,#071f38,var(--green-dark));color:#fff">
+    <div style="text-align:center;padding:1rem 0">
+      <div style="font-size:36px;margin-bottom:.75rem">🎓</div>
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:.5rem;color:#fff">Schulung abgeschlossen!</h2>
+      <p style="opacity:.8;font-size:14px;max-width:480px;margin:0 auto .875rem">Du kennst jetzt den kompletten Aufbau einer R290-Wärmepumpe – von der Thermodynamik bis zum ATEX-Werkzeug. Geh raus und überzeuge die Profis.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)" onclick="goSec(0)">↺ Von vorne</button>
+        <button class="btn btn-primary" style="background:#fff;color:var(--blue-deep)" onclick="goSec(8)">📋 Quiz nochmal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn" onclick="goSec(7)">← Zurück</button>
+    <div></div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+/* ── NAVIGATION ── */
+var secs = document.querySelectorAll('.section');
+var navs = document.querySelectorAll('.nav-item');
+
+function goSec(n) {
+  secs.forEach(function(s){ s.classList.remove('active'); });
+  navs.forEach(function(b){ b.classList.remove('active'); });
+  secs[n].classList.add('active');
+  navs[n].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── ACCORDION ── */
+function accToggle(hd) {
+  var body = hd.nextElementSibling;
+  var isOpen = hd.classList.contains('open');
+  hd.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+/* ── QUIZ ── */
+var qCorrect = {1:'b',2:'b',3:'b',4:'b',5:'b',6:'b',7:'b',8:'b',9:'b',10:'b',11:'b',12:'b',13:'b',14:'b',15:'b',16:'b',17:'b',18:'b',19:'b',20:'b'};
+
+var qLabels = {
+  1:'Frage 1 – Flüssigkeitsschlag bei zu niedriger Überhitzung',
+  2:'Frage 2 – Carnot-Limit und SCOP 7,0 (95% des Maximums)',
+  3:'Frage 3 – FI-Typ B Pflicht bei Inverter-Kompressoren',
+  4:'Frage 4 – Heizlastberechnung EN 12831 / Modellauswahl',
+  5:'Frage 5 – Takten: Ursache und Inverter-Lösung',
+  6:'Frage 6 – R290 Dampfdruckkurve & 75°C Vorlauf',
+  7:'Frage 7 – Economizer / Flash-Tank-Kreislauf bei –20°C',
+  8:'Frage 8 – Hydraulischer Abgleich: Ursache & Wirkung',
+  9:'Frage 9 – Heißgas-Abtauung / 4-Wege-Ventil',
+  10:'Frage 10 – R290 Niederdruck bei –10°C Verdampfung (~4,7 bar)',
+  11:'Frage 11 – ATEX/EX-Schutz bei R290 (A3, UEG 2,1 Vol%)',
+  12:'Frage 12 – Spreizung VL–RL: Volumenstrom und Effizienz',
+  13:'Frage 13 – COP vs. SCOP: Unterschied und Praxisrelevanz',
+  14:'Frage 14 – Pufferspeicher: wann nötig, wann nicht',
+  15:'Frage 15 – Legionellenschutz / DVGW W551 / 75°C Vorteil',
+  16:'Frage 16 – SG-Ready Zustand 1 (0/0) = EVU-Sperre',
+  17:'Frage 17 – Monovalent vs. Bivalent-parallel / Bivalenzpunkt',
+  18:'Frage 18 – Modbus RTU/TCP und Kommunikationsschnittstellen',
+  19:'Frage 19 – SCOP 7,0: Zweistufige Verdichtung + neue WÜ',
+  20:'Frage 20 – 500 m² Büro mit Fan Coils: Kaskade RMAW-05'
+};
+
+var qOptTexts = {
+  1:{a:'SCOP steigt durch mehr Kältemittelmasse',b:'Flüssigkeitsschlag → Kompressor-Zerstörung durch flüssiges KM',c:'Hochdruckpressostat löst sofort aus'},
+  2:{a:'SCOP 7,0 überschreitet das Carnot-Limit – unmöglich',b:'SCOP 7,0 = ~95% des Carnot-Limits (7,33) – physikalisch möglich',c:'Carnot-Limit irrelevant für reale Wärmepumpen'},
+  3:{a:'Wegen der höheren Leistungsaufnahme',b:'Inverter erzeugt Gleichfehlerstrome – Typ A erkennt diese nicht (VDE 0100-410)',c:'Typ B ist günstiger'},
+  4:{a:'RMAW-03ZR1-V (max. 12 kW)',b:'RMAW-05ZR1-V (max. 22,5 kW) – deckt 21,6 kW Heizlast sicher ab',c:'RMAW-04ZR1-V (max. 14 kW)'},
+  5:{a:'Geräusch beim Anlaufen – Schallbämmung hilft',b:'Häufiges Ein/Aus mit 4–6× Anlaufstrom – Inverter moduliert statt schaltet',c:'Die Abtauzyklen bei Frost'},
+  6:{a:'Stärkerer Kompressor verbaut',b:'Günstigere Dampfdruckkurve: R290 bei 75°C ~25 bar, R32 bei 65°C >40 bar',c:'Geringere KältemittelFüllmenge'},
+  7:{a:'Wärmerückgewinnung für den Abgasbereich',b:'Flash-Tank-Kreislauf: Mitteldruckgas direkt in Kompressor-Mittelstufe eingespritzt, +15–25% Leistung bei Kälte',c:'Energie-Rückspeicher für PV-Überschüsse'},
+  8:{a:'Falsch dimensionierte WP – größeres Modell nötig',b:'Fehlender hydraulischer Abgleich – Heizwasser fließt Weg des geringsten Widerstands',c:'Heizkurve zu flach eingestellt'},
+  9:{a:'Elektrischer Heizstab – 4-Wege-Ventil bleibt in Heizposition',b:'4-Wege-Ventil kehrt Kältemittelfluss um – Heißgas (80–90°C) taut Eis von innen in 3–8 Min',c:'Ventilator dreht rückwärts'},
+  10:{a:'Ca. 0,3–0,8 bar wie R744 (CO₂)',b:'Ca. 4,7 bar – Dampfdruck von R290 bei –10°C Verdampfungstemperatur',c:'Ca. 12–15 bar wie R32'},
+  11:{a:'EX-Geräte sind druckfester',b:'R290 Klasse A3 (leicht brennbar), UEG 2,1 Vol% – Funken können bei auströmendem R290 zur Entzündung führen',c:'EU-Vorschrift für alle Kältemittel ab 2025'},
+  12:{a:'Größere Spreizung = mehr Wärme – immer besser',b:'Größere Spreizung = kleinerer Volumenstrom = effizientere Pumpe; optimum 5–10 K',c:'Spreizung 10 K bedeutet VL ist 10 K zu hoch'},
+  13:{a:'COP = Jahreswert, SCOP = Momentanwert – COP aussagekräftiger',b:'COP = Momentanwert bei einer Bedingung, SCOP = gewichteter Jahreswert (EN 14825) – SCOP aussagekräftiger',c:'Beide identisch – nur andere Bezeichnungen'},
+  14:{a:'Immer – ohne Puffer keine WP',b:'Nicht zwingend bei Inverter-WP; empfohlen bei EVU-Sperrzeiten, Heizlast < 5 kW, WW-Kombination, PV',c:'Nur bei On/Off-WP nötig'},
+  15:{a:'Legionellen keine Gefahr bei modernen Anlagen',b:'25–45°C = Legionellen-Wachstum; WP max. 55°C braucht wöchentlichen Elektro-Boost; Realm 75°C direkt per WP',c:'Legionellen-Boost bei WP verboten'},
+  16:{a:'PV-Überschuss – mehr heizen',b:'EVU-Sperre aktiv – WP darf nicht betrieben werden (Hochlastzeitraum)',c:'Normalbetrieb nach Heizkurve'},
+  17:{a:'Monovalent = einphasig / bivalent = dreiphasig',b:'Monovalent = WP allein 100%. Bivalent-parallel = WP + Gaskessel gemeinsam ab Bivalenzpunkt (–5 bis 0°C)',c:'Monovalent = nur Heizen, bivalent = Heizen + Kühlen'},
+  18:{a:'Nur WLAN verfügbar',b:'Modbus RTU (RS485) + Modbus TCP (Ethernet) + 0-10V + potenzialfreie Kontakte – volle BMS-Integration',c:'Modbus nur für Industriegewerbe'},
+  19:{a:'Größerer Kompressor und günstigerer Stromtarif',b:'Zweistufige Verdichtung (–12–18% Verdichtungsarbeit) + neue Herringbone-WÜ (+23% Fläche) + lernende Steuerung',c:'Höhere KältemittelFüllmenge'},
+  20:{a:'Nicht umsetzbar ohne neues Rohrsystem',b:'Fan Coils als Wärmeabgabe; 50 kW → 3× RMAW-05 (22,5 kW) in Kaskade; Heizen + Kühlen ohne Umbau',c:'Nur mit Realm-proprietären Innengeräten'}
+};
+
+var qAnswers = {};
+var qLocked  = {};
+var qCount   = 0;
+var qScore   = 0;
+var QTOTAL   = 20;
+var QPASS    = 16;
+
+function qpick(el, qnum, answer) {
+  if (qLocked[qnum]) return;
+  qLocked[qnum] = true;
+  var isCorrect = answer === qCorrect[qnum];
+  qAnswers[qnum] = { chosen: answer, correct: isCorrect };
+  qCount++;
+  if (isCorrect) qScore++;
+
+  var block = document.getElementById('qq' + qnum);
+  block.querySelectorAll('.qopt').forEach(function(o){ o.classList.add('locked'); });
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  if (!isCorrect) {
+    block.querySelectorAll('.qopt').forEach(function(o, i){
+      if (['a','b','c'][i] === qCorrect[qnum]) o.classList.add('correct');
+    });
+  }
+
+  document.getElementById('qfb' + qnum + 'ok').className = 'qfb ok' + (isCorrect ? ' show' : '');
+  document.getElementById('qfb' + qnum + 'err').className = 'qfb err' + (isCorrect ? '' : ' show');
+
+  if (qCount === QTOTAL) showQuizResult();
+}
+
+function showQuizResult() {
+  var passed = qScore >= QPASS;
+  var pct    = Math.round(qScore / QTOTAL * 100);
+
+  var sb = document.getElementById('qscore');
+  sb.className = 'quiz-score show';
+
+  document.getElementById('qsval').textContent   = qScore + ' / ' + QTOTAL;
+  document.getElementById('qsval').style.color   = passed ? 'var(--green-dark)' : 'var(--red)';
+  document.getElementById('qslbl').textContent   = 'Fragen richtig (' + pct + ' %) – Bestehen ab ' + QPASS + '/' + QTOTAL;
+
+  var comments = {
+    20: '✓ BESTANDEN – Perfekt! Auf Augenhöhe mit jedem Kältemeister.',
+    19: '✓ BESTANDEN – Ausgezeichnet. Ein Detail noch, dann perfekt.',
+    18: '✓ BESTANDEN – Sehr gut. Kleine Lücken schließen.',
+    17: '✓ BESTANDEN – Gut vorbereitet.',
+    16: '✓ BESTANDEN – Solide Technikkenntnisse. Du kannst mit Profis mithalten.',
+    15: '✗ NICHT BESTANDEN – Knapp. Ein oder zwei Module nochmal durchgehen.',
+    14: '✗ NICHT BESTANDEN – Gezielte Wiederholung empfohlen.',
+    13: '✗ NICHT BESTANDEN – Mehrere Module vertiefen.'
+  };
+  var comment = comments[qScore] || (qScore < 13 ? '✗ NICHT BESTANDEN – Vollständige Wiederholung empfohlen.' : '✓ BESTANDEN!');
+  var el = document.getElementById('qscomment');
+  el.textContent   = comment;
+  el.style.color   = passed ? 'var(--green-dark)' : 'var(--red)';
+
+  // Missed questions list
+  var missed = [];
+  for (var i = 1; i <= QTOTAL; i++) {
+    if (qAnswers[i] && !qAnswers[i].correct) missed.push(qLabels[i]);
+  }
+  if (missed.length > 0) {
+    var ml = document.getElementById('qsmissedlist');
+    ml.innerHTML = '';
+    missed.forEach(function(m){
+      var d = document.createElement('div');
+      d.className = 'missed-item';
+      d.textContent = m;
+      ml.appendChild(d);
+    });
+    document.getElementById('qsmissedbox').style.display = 'block';
+  }
+
+  // Mail button
+  var name = document.getElementById('qename').value.trim();
+  var btn  = document.getElementById('qmailbtn');
+  btn.disabled = !name;
+  setQMailNote(name);
+
+  document.getElementById('qename').addEventListener('input', function(){
+    var n = this.value.trim();
+    btn.disabled = !n;
+    setQMailNote(n);
+  });
+}
+
+function setQMailNote(name) {
+  var note = document.getElementById('qmailnote');
+  note.className = 'mail-note';
+  note.textContent = name ? '' : 'Bitte trage deinen Namen ein, damit die E-Mail korrekt adressiert wird.';
+}
+
+function sendQuizMail() {
+  var name = document.getElementById('qename').value.trim();
+  if (!name) { document.getElementById('qmailnote').textContent = 'Bitte trage deinen Namen ein.'; return; }
+
+  var pct    = Math.round(qScore / QTOTAL * 100);
+  var passed = qScore >= QPASS ? 'BESTANDEN' : 'NICHT BESTANDEN';
+  var now    = new Date();
+  var ds     = now.toLocaleDateString('de-DE', {day:'2-digit', month:'2-digit', year:'numeric'});
+  var ts     = now.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
+
+  var lines = [];
+  lines.push('ERGEBNISBERICHT – REALM GERMANY TECHNISCHE TIEFENSCHULUNG R290');
+  lines.push('');
+  lines.push('Mitarbeiter:  ' + name);
+  lines.push('Datum:        ' + ds + ' um ' + ts + ' Uhr');
+  lines.push('Gesamtscore:  ' + qScore + ' von ' + QTOTAL + ' Fragen richtig (' + pct + ' %)');
+  lines.push('Ergebnis:     ' + passed + ' (Bestehen ab ' + QPASS + '/' + QTOTAL + ')');
+  lines.push('');
+  lines.push('──────────────────────────────────────────────────');
+  lines.push('ANTWORTEN IM DETAIL');
+  lines.push('──────────────────────────────────────────────────');
+  lines.push('');
+
+  for (var i = 1; i <= QTOTAL; i++) {
+    var a = qAnswers[i];
+    lines.push((a.correct ? '[RICHTIG]' : '[FALSCH] ') + ' ' + qLabels[i]);
+    lines.push('         Gegeben:  ' + qOptTexts[i][a.chosen]);
+    if (!a.correct) lines.push('         Richtig:  ' + qOptTexts[i][qCorrect[i]]);
+    lines.push('');
+  }
+
+  lines.push('──────────────────────────────────────────────────');
+  if (qScore === QTOTAL)       lines.push('BEWERTUNG: Perfekt – alle 20 Fragen richtig. Vollständig auf Installateursniveau.');
+  else if (qScore >= 11)       lines.push('BEWERTUNG: Ausgezeichnet – ' + qScore + '/12. Kleinigkeiten verfeinern.');
+  else if (qScore >= QPASS)    lines.push('BEWERTUNG: Bestanden – ' + qScore + '/20. Solide Basis für Profi-Gespräche.');
+  else                         lines.push('BEWERTUNG: Nicht bestanden – ' + qScore + '/12. Technische Vertiefung empfohlen.');
+  lines.push('──────────────────────────────────────────────────');
+  lines.push('');
+  lines.push('Automatisch generiert – Realm Germany Technische Tiefenschulung R290 2025.');
+
+  var subject = encodeURIComponent('Technik-Schulung Ergebnis: ' + name);
+  var body    = encodeURIComponent(lines.join('\n'));
+  window.location.href = 'mailto:m.christel@realm-europe.de?subject=' + subject + '&body=' + body;
+
+  var note = document.getElementById('qmailnote');
+  note.className = 'mail-note mail-ok';
+  note.textContent = 'E-Mail-Client wird geöffnet …';
+}
+
+function resetQuiz() {
+  qAnswers = {}; qLocked = {}; qCount = 0; qScore = 0;
+  for (var i = 1; i <= QTOTAL; i++) {
+    var block = document.getElementById('qq' + i);
+    block.querySelectorAll('.qopt').forEach(function(o){ o.className = 'qopt'; });
+    document.getElementById('qfb' + i + 'ok').className = 'qfb ok';
+    document.getElementById('qfb' + i + 'err').className = 'qfb err';
+  }
+  document.getElementById('qscore').className = 'quiz-score';
+  document.getElementById('qsmissedbox').style.display = 'none';
+  document.getElementById('qmailnote').textContent = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
